@@ -3617,7 +3617,15 @@ func _blow_mouth_entry(caxis: Vector3) -> Vector3:
 	# AIM_SIDE_MM=0 volta. Perpendicular ao eixo: profundidade intacta.
 	var _as_env := OS.get_environment("AIM_SIDE_MM")
 	var _side_aim := caxis.cross(Vector3.UP).normalized()
-	entry += _side_aim * (float(_as_env) if _as_env != "" else -14.0) / 1000.0
+	# migra-v96: mira por profundidade — +4mm media/retirada centra
+	# a haste no circulo da pele (Lucas: mirando ao lado da boca na
+	# media), -14mm so na funda onde o loop sai p/ o lado; blend
+	# suave por engajamento 0,88..1,0, sem salto. AIM_SIDE_MM=-14 volta.
+	var _eng := 0.5
+	if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
+		_eng = clampf(float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
+	var _aim_mm := float(_as_env) if _as_env != "" else lerpf(4.0, -14.0, smoothstep(0.88, 1.0, _eng))
+	entry += _side_aim * _aim_mm / 1000.0
 	# A fenda da pele e o loop da fonte nao sao o mesmo centro: na
 	# funda o loop sai ~10 mm para o lado da fenda e a haste, mirada
 	# nele, deixa o buraco preto ao lado. O deslocamento e so
