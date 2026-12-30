@@ -2241,8 +2241,8 @@ func _make_lip_sleeve() -> ArrayMesh:
 	if OS.get_environment("V64_SLEEVE") != "0":
 		# v64: manga curta de pele/labio ao longo da haste p/ fora
 		# (camera), afunilando ate encostar na haste; massa topo/base.
-		var _l64 := float(OS.get_environment("V64_LEN")) if OS.get_environment("V64_LEN") != "" else 0.22 # migra-v92 gate acima; migra-v91 gate acima; migra-v88 gate acima; migra-v86 gate acima; migra-v83: manga R0,88/LEN0,24 anel labial legivel media/funda/retirada sem circulo bochecha (R1,0/LEN0,30 arco grande, sec75 apaga haste, gather/lift/flap sem ganho); V64_R=0.76 V64_LEN=0.16 volta; migra-v81 gate acima; migra-v80: manga mais curta/justa arco junto haste media/funda sem circulo bochecha (flap<12 afina perfil, hand58 linhas peito, lip50 quase nao move); V64_R=0.92 V64_LEN=0.30 volta
-		var _r64 := float(OS.get_environment("V64_R")) if OS.get_environment("V64_R") != "" else 0.76 # migra-v92 gate acima; migra-v91 gate acima; migra-v88 gate acima; v86 gate acima; v83 gate acima; v81 gate acima; v72
+		var _l64 := float(OS.get_environment("V64_LEN")) if OS.get_environment("V64_LEN") != "" else 0.18 # migra-v94: aim-14+manga0,68/0,18 circulo menos vazio funda, retirada intacta (side20/up10 circulo vazio, sec85/far35 menores); AIM_SIDE_MM=-11 V64_R=0.76 V64_LEN=0.22 volta; migra-v92 gate acima; migra-v91 gate acima; migra-v88 gate acima; migra-v86 gate acima; migra-v83: manga R0,88/LEN0,24 anel labial legivel media/funda/retirada sem circulo bochecha (R1,0/LEN0,30 arco grande, sec75 apaga haste, gather/lift/flap sem ganho); V64_R=0.76 V64_LEN=0.16 volta; migra-v81 gate acima; migra-v80: manga mais curta/justa arco junto haste media/funda sem circulo bochecha (flap<12 afina perfil, hand58 linhas peito, lip50 quase nao move); V64_R=0.92 V64_LEN=0.30 volta
+		var _r64 := float(OS.get_environment("V64_R")) if OS.get_environment("V64_R") != "" else 0.68 # migra-v94 gate acima; migra-v92 gate acima; migra-v91 gate acima; migra-v88 gate acima; v86 gate acima; v83 gate acima; v81 gate acima; v72
 		skirt = [
 			[0.05, 1.02 * _r64, skin, 0.0],
 			[0.0, 1.00 * _r64, lip.lerp(skin, 0.25), 0.0],
@@ -3610,13 +3610,14 @@ func _blow_mouth_entry(caxis: Vector3) -> Vector3:
 		var up_aim := caxis.cross(Vector3.UP).cross(caxis).normalized()
 		return _vmean(lips) + caxis * (0.012 + aim_comp) - up_aim * 0.010
 	var entry := center + Vector3.UP * _aim_center_dy() + caxis * (0.012 + aim_comp)
+	# migra-v94 gate acima.
 	# migra-v93: mira -11mm centra haste externa no circulo labial
 	# media/funda/retirada (Lucas: parecia mirando ao lado da boca;
 	# +8/+14/+20 circulo vazio, -17 retirada sai, -11 julgada);
 	# AIM_SIDE_MM=0 volta. Perpendicular ao eixo: profundidade intacta.
 	var _as_env := OS.get_environment("AIM_SIDE_MM")
 	var _side_aim := caxis.cross(Vector3.UP).normalized()
-	entry += _side_aim * (float(_as_env) if _as_env != "" else -11.0) / 1000.0
+	entry += _side_aim * (float(_as_env) if _as_env != "" else -14.0) / 1000.0
 	# A fenda da pele e o loop da fonte nao sao o mesmo centro: na
 	# funda o loop sai ~10 mm para o lado da fenda e a haste, mirada
 	# nele, deixa o buraco preto ao lado. O deslocamento e so
