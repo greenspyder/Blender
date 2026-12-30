@@ -1017,7 +1017,20 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					var _cl := (float(_e_clamp) if _e_clamp != "" else 90.0) / 1000.0 # migra-v50: clamp90+range140 toco funda horizontal sem espinho (60 rasga, 75 espinho longo); migra-v34 clamp75; ROOT_CLAMP_MM=75 volta
 					var _clk := float(_e_clampk) if _e_clampk != "" else lerpf(2.0, 8.0, smoothstep(0.098, 0.109, canal_depth)) # migra-v100: dobra da raiz por fase -- media K2 haste grossa centrada na boca, funda K8 perfil sem zigzag (K2 fixo zigzag perfil, K8 fixo tabua diagonal ao lado da boca); ROOT_CLAMP_K=8 volta # migra-v69: K8+fan5 (gate acima); migra-v67: K6,0 capa/espinho do toco mais curtos media/funda/perfil/3q sem rachar (K4,5 menor, K8,0 notch perfil, fan7/clamp70/mao maior rejeitados folha); ROOT_CLAMP_K=3.2 volta; migra-v62: K3,2+fan11 (gate acima); migra-v60: K2,5+fan18 capa/espinho mais curtos media/funda sem haste dupla (K2,3/2,7/3,0 renderizadas, clamp80 racha dupla, range150 rasga externa); ROOT_CLAMP_K=2.1 ROOT_FAN_MM=25.2 volta; migra-v59: com peca 70% o leque dobra mais sem rachar (2,0/2,1 renderizadas, capa/espinho encurtam media/funda, retirada/opening/neutra diff 0; 2,2 rachava a 100%); ROOT_CLAMP_K=1.8 volta; migra-v53 1,8
 					if along < -_cl:
-						center += axis * (-_cl - along) * _clk * deep
+						# migra-v101: compressao axial saturante por fase na
+						# funda (tanh, centro monotonico sem fold) + corte da
+						# ponta longe do leque: toco curto grosso centrado no
+						# circulo labial, perfil rombudo sem gancho/zigzag
+						# (K2/K8/sat sem corte/manga menor/aim rejeitados folha;
+						# media/retirada intactas). V101_PHASE=0 volta.
+						var _v101 := OS.get_environment("V101_PHASE") != "0"
+						var _sat := float(OS.get_environment("V101_SAT_MM")) if OS.get_environment("V101_SAT_MM") != "" else (lerpf(0.0, 20.0, smoothstep(0.098, 0.109, canal_depth)) if _v101 else 0.0)
+						if _sat > 0.0:
+							var _exc := -_cl - along
+							var _l := _sat / 1000.0
+							center += axis * (_exc - _l * tanh(_exc / _l)) * deep
+						else:
+							center += axis * (-_cl - along) * _clk * deep
 					# Centro da secao no plano do selo (2026-12-23
 					# selo-toco): SEALFRAME funda side -8,5 mm -- o
 					# centro labial e o da secao nao coincidem e o
@@ -1146,14 +1159,14 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 						# Massa 3/4: triangulos mistos balls+haste (rmax
 						# 84-104 mm do eixo) formavam lamina marrom sobre
 						# boca/queixo; all-balls escondido nao bastava.
-						var _cut := (float(_e_cut) if _e_cut != "" else 0.0) / 1000.0
+						var _cut := (float(_e_cut) if _e_cut != "" else (lerpf(200.0, 120.0, smoothstep(0.098, 0.109, canal_depth)) if OS.get_environment("V101_PHASE") != "0" else 0.0)) / 1000.0 # migra-v101 gate acima
 						var _root_far := _cut > 0.0 and (alongs[ia] < -_cut or alongs[ib] < -_cut or alongs[ic] < -_cut)
 						# migra-v73: capa/espinho do toco = triangulos longos do leque da raiz
 						# (centroide longe do selo E fora do raio da haste); dose clamp/fan
 						# provou teto e ROOT_CUT apaga a externa. Cortar so o leque por
 						# centroide+raio mantem a haste; V73_FLAPCUT_MM=0 volta.
-						var _flap := (float(_e_flap) if _e_flap != "" else lerpf(30.0, 12.0, smoothstep(0.098, 0.109, canal_depth))) / 1000.0 # migra-v100 gate acima; V73_FLAPCUT_MM=12 volta # migra-v79: flap12/10+left1,0/0,10 espinho toco mais curto e arco junto haste media/funda (lift22 quase nao move); V73_FLAPCUT_MM=15 V73_FLAPRAD_MM=12 V78_LEFT_R=1.12 V78_LEFT_Z=0.20 volta; migra-v77: flap15/12+lift0,30 (gate acima); migra-v74: flapcut25/16 capa/espinho toco mais curtos media/funda, arco labial aparece (35/28 quase nao move, sec115/lift50 rejeitados, 20/14 igual com mais corte); V73_FLAPCUT_MM=45 V73_FLAPRAD_MM=24 volta
-						var _flaprad := (float(_e_flaprad) if _e_flaprad != "" else lerpf(16.0, 10.0, smoothstep(0.098, 0.109, canal_depth))) / 1000.0 # migra-v100 gate acima; V73_FLAPRAD_MM=10 volta
+						var _flap := (float(_e_flap) if _e_flap != "" else (30.0 if OS.get_environment("V101_PHASE") != "0" else lerpf(30.0, 12.0, smoothstep(0.098, 0.109, canal_depth)))) / 1000.0 # migra-v101 flap30 constante com sat+cut; migra-v100 gate acima; V73_FLAPCUT_MM=12 volta # migra-v79: flap12/10+left1,0/0,10 espinho toco mais curto e arco junto haste media/funda (lift22 quase nao move); V73_FLAPCUT_MM=15 V73_FLAPRAD_MM=12 V78_LEFT_R=1.12 V78_LEFT_Z=0.20 volta; migra-v77: flap15/12+lift0,30 (gate acima); migra-v74: flapcut25/16 capa/espinho toco mais curtos media/funda, arco labial aparece (35/28 quase nao move, sec115/lift50 rejeitados, 20/14 igual com mais corte); V73_FLAPCUT_MM=45 V73_FLAPRAD_MM=24 volta
+						var _flaprad := (float(_e_flaprad) if _e_flaprad != "" else (16.0 if OS.get_environment("V101_PHASE") != "0" else lerpf(16.0, 10.0, smoothstep(0.098, 0.109, canal_depth)))) / 1000.0 # migra-v101; migra-v100 gate acima; V73_FLAPRAD_MM=10 volta
 						var _cen_along := (alongs[ia] + alongs[ib] + alongs[ic]) / 3.0
 						var _cen_rad := (radials[ia] + radials[ib] + radials[ic]) / 3.0
 						var _is_flap := _flap > 0.0 and _cen_along < -_flap and _cen_rad > _flaprad
