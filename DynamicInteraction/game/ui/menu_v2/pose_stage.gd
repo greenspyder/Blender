@@ -2210,7 +2210,7 @@ func _make_lip_sleeve() -> ArrayMesh:
 	var length_s := float(OS.get_environment("SLEEVE_LEN")) if OS.get_environment("SLEEVE_LEN") != "" else 0.88
 	var inner_s := float(OS.get_environment("SLEEVE_IN")) if OS.get_environment("SLEEVE_IN") != "" else 1.0
 	var skin := Color(0.94, 0.72, 0.63)
-	var lip := Color(0.90, 0.58, 0.54).lerp(Color(0.62, 0.28, 0.30), clampf(float(OS.get_environment("V66_LIPK")) if OS.get_environment("V66_LIPK") != "" else 0.55, 0.0, 1.0)) # v71 arco labial junto a haste sem circulo rosa na bochecha media/funda (R1,26/LIPK0,85 arco enorme, nosleeve boca fechada, r0,95 menor); V66_LIPK=0.85 V64_R=1.26 volta; v66 labio legivel
+	var lip := Color(0.90, 0.58, 0.54).lerp(Color(0.62, 0.28, 0.30), clampf(float(OS.get_environment("V66_LIPK")) if OS.get_environment("V66_LIPK") != "" else 0.7, 0.0, 1.0)) # v72 manga mais justa/darker arco junto a haste media/funda sem circulo bochecha (capa toco dose teto, cut apaga externa, bh2 serrilha, hand58 linhas peito); V66_LIPK=0.55 V64_R=1 volta; v71 arco labial junto a haste sem circulo rosa na bochecha media/funda (R1,26/LIPK0,85 arco enorme, nosleeve boca fechada, r0,95 menor); V66_LIPK=0.85 V64_R=1.26 volta; v66 labio legivel
 	var inner := Color(0.70, 0.36, 0.36)
 	# [z ao longo do eixo (negativo = p/ fora), raio, cor, peso flare]
 	# Arruela quase no plano do rim alargando p/ a face (cone longo
@@ -2227,7 +2227,7 @@ func _make_lip_sleeve() -> ArrayMesh:
 		# v64: manga curta de pele/labio ao longo da haste p/ fora
 		# (camera), afunilando ate encostar na haste; massa topo/base.
 		var _l64 := float(OS.get_environment("V64_LEN")) if OS.get_environment("V64_LEN") != "" else 0.30
-		var _r64 := float(OS.get_environment("V64_R")) if OS.get_environment("V64_R") != "" else 1.0 # v71 gate acima
+		var _r64 := float(OS.get_environment("V64_R")) if OS.get_environment("V64_R") != "" else 0.92 # v72 gate acima
 		skirt = [
 			[0.05, 1.02 * _r64, skin, 0.0],
 			[0.0, 1.00 * _r64, lip.lerp(skin, 0.25), 0.0],
