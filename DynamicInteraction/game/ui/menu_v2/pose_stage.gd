@@ -1003,10 +1003,10 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# frontal, cunha 3/4). Contato centra o
 					# EXTENT no labio. EXT_SIDE_MM=0 volta.
 					var _es_env := _e_es
-					var _es := (float(_es_env) if _es_env != "" else -12.0 * _diam) / 1000.0 # migra-v36: EXT_SIDE -12 centra a secao no anel migrado e descobre arco esquerdo media/funda; -8 menor, -16 desloca demais, EXT_SIDE_MM=0 volta
+					var _es := (float(_es_env) if _es_env != "" else -20.0 * _diam) / 1000.0 # migra-v89: side-14+up7 circulo labial centrado na haste media, haste grossa funda/perfil sem agulha (side4 perfil agulha, side18 cone); EXT_SIDE_MM=-8.4 EXT_UP_MM=10 volta; migra-v36: EXT_SIDE -12 centra a secao no anel migrado e descobre arco esquerdo media/funda; -8 menor, -16 desloca demais, EXT_SIDE_MM=0 volta
 					center -= side * _es * _cw
 					var _eu_env := _e_eu
-					var _eu := (float(_eu_env) if _eu_env != "" else 14.2857 * _diam) / 1000.0 # migra-v88: sec0,92x1,09+up10+manga0,60/0,12 haste grossa media/funda sem tabua (sec100 serrilha, up8 circulo vazio, far50/side16/slv56 menores, flap8 afina); SEC_SIDE=0.7 SEC_UP=1.43 EXT_UP_MM=12 V64_R=0.64 V64_LEN=0.14 volta; migra-v87: EXT_UP 12mm a 70% haste grossa cobre circulo vazio media/funda, perfil sem agulha (up16 serrilha, flap14-26 cone/haste dupla funda, side0/8 apaga externa, sleeve shift anel duplo); EXT_UP_MM=4 volta; migra-v82 gate abaixo; migra-v37: EXT_UP 10 centra o extent vertical (up -51/+25) e arredonda a aba pontuda do toco media/funda sem cobrir arco esquerdo; 14/18 sobem a mira e cobrem o arco, EXT_UP_MM=0 volta
+					var _eu := (float(_eu_env) if _eu_env != "" else 10.0 * _diam) / 1000.0 # migra-v89 gate acima; migra-v88: sec0,92x1,09+up10+manga0,60/0,12 haste grossa media/funda sem tabua (sec100 serrilha, up8 circulo vazio, far50/side16/slv56 menores, flap8 afina); SEC_SIDE=0.7 SEC_UP=1.43 EXT_UP_MM=12 V64_R=0.64 V64_LEN=0.14 volta; migra-v87: EXT_UP 12mm a 70% haste grossa cobre circulo vazio media/funda, perfil sem agulha (up16 serrilha, flap14-26 cone/haste dupla funda, side0/8 apaga externa, sleeve shift anel duplo); EXT_UP_MM=4 volta; migra-v82 gate abaixo; migra-v37: EXT_UP 10 centra o extent vertical (up -51/+25) e arredonda a aba pontuda do toco media/funda sem cobrir arco esquerdo; 14/18 sobem a mira e cobrem o arco, EXT_UP_MM=0 volta
 					center += upv * _eu * _cw
 					# SEC_IN tambem centra o extent no plato inserido
 					# (o _cw antigo morre 20 mm dentro e a secao oval
