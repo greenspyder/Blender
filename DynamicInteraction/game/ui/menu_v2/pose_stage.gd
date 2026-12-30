@@ -1025,7 +1025,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					if along < 0.0:
 						var _el_env := _e_el
 						var _el := float(_el_env) if _el_env != "" else 0.45 # migra-v81: lift0,45+manga0,76/0,16 toco cone limpo sem serrilha e arco junto haste media/funda (lift52 afina agulha, k11/lip90 quase nao movem); EXT_LIFT=0.30 V64_R=0.84 V64_LEN=0.22 volta; migra-v77: lift0,30+flap15/12 toco le cilindro paralelo espinho curto media/funda/perfil/3q (flap10 afina, clamp70/ball2/cut80 piores, lift35 menor); EXT_LIFT=0.45 V73_FLAPCUT_MM=25 V73_FLAPRAD_MM=16 volta; migra-v73: lift0,45+flapcut45/24 toco le cilindro e arco labial aparece media/funda, perfil mais fino (0,55 afina/espinho no olho, rot65 racha haste, clamp65/115 piores); EXT_LIFT=0.32 V73_FLAPCUT_MM=0 volta; migra-v6 lift0,32
-						var _elf := float(OS.get_environment("V85_LIFT_FAR")) if OS.get_environment("V85_LIFT_FAR") != "" else 0.3 # migra-v85: lift cai longe do selo, tabua diagonal sai da bochecha e circulo labial aparece media/funda (far-1 desconecta, lift0/neg caverna, k4/rot35/side6/combo afinam); V85_LIFT_FAR=1 volta
+						var _elf := float(OS.get_environment("V85_LIFT_FAR")) if OS.get_environment("V85_LIFT_FAR") != "" else 0.45 # migra-v90: sec0,85x1,18+far0,45 haste grossa media/funda ponta rombuda sem serrilha (side17up5 agulha, side11up9 serrilha, sleeve72 quase nao move, maos out/fwd nao movem); SEC_SIDE=0.92 SEC_UP=1.09 V85_LIFT_FAR=0.3 volta; migra-v85: lift cai longe do selo, tabua diagonal sai da bochecha e circulo labial aparece media/funda (far-1 desconecta, lift0/neg caverna, k4/rot35/side6/combo afinam); V85_LIFT_FAR=1 volta
 						center += upv * _el * lerpf(1.0, _elf, smoothstep(-0.030, -0.090, along)) * (-along) * _ew
 				# Mecanismo secao (massa34-mecanismo 2026-12-23):
 				# sonda bins: secao no selo mede 52x68 mm (oval
@@ -1054,8 +1054,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					* (1.0 - smoothstep(0.140, 0.180, along)))
 				var _ss_env := _e_ss
 				var _su_env := _e_su
-				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 0.92, _sec_w) # migra-v88 gate acima; migra-v84: secao redistribuida area conservada 0,7x1,43 haste grossa/toco rombudo media/funda/perfil sem agulha (0,8/1,25 menor, 1,25/0,8 afina, side-2 blob, manga96 circulo bochecha); SEC_SIDE=1 SEC_UP=1 volta
-				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 1.09, _sec_w)
+				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 0.85, _sec_w) # migra-v90 gate acima; migra-v88 gate acima; migra-v84: secao redistribuida area conservada 0,7x1,43 haste grossa/toco rombudo media/funda/perfil sem agulha (0,8/1,25 menor, 1,25/0,8 afina, side-2 blob, manga96 circulo bochecha); SEC_SIDE=1 SEC_UP=1 volta
+				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 1.18, _sec_w)
 				var _dome_env := _e_dome
 				var _dome := float(_dome_env) if _dome_env != "" else 0.0 # peca-continua: cupula afinava antes de entrar
 				if _dome > 0.0 and along < 0.0:
