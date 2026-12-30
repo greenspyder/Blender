@@ -2241,8 +2241,8 @@ func _make_lip_sleeve() -> ArrayMesh:
 	if OS.get_environment("V64_SLEEVE") != "0":
 		# v64: manga curta de pele/labio ao longo da haste p/ fora
 		# (camera), afunilando ate encostar na haste; massa topo/base.
-		var _l64 := float(OS.get_environment("V64_LEN")) if OS.get_environment("V64_LEN") != "" else 0.14 # migra-v94: aim-14+manga0,68/0,18 circulo menos vazio funda, retirada intacta (side20/up10 circulo vazio, sec85/far35 menores); AIM_SIDE_MM=-11 V64_R=0.76 V64_LEN=0.22 volta; migra-v92 gate acima; migra-v91 gate acima; migra-v88 gate acima; migra-v86 gate acima; migra-v83: manga R0,88/LEN0,24 anel labial legivel media/funda/retirada sem circulo bochecha (R1,0/LEN0,30 arco grande, sec75 apaga haste, gather/lift/flap sem ganho); V64_R=0.76 V64_LEN=0.16 volta; migra-v81 gate acima; migra-v80: manga mais curta/justa arco junto haste media/funda sem circulo bochecha (flap<12 afina perfil, hand58 linhas peito, lip50 quase nao move); V64_R=0.92 V64_LEN=0.30 volta
-		var _r64 := float(OS.get_environment("V64_R")) if OS.get_environment("V64_R") != "" else 0.60 # migra-v94 gate acima; migra-v92 gate acima; migra-v91 gate acima; migra-v88 gate acima; v86 gate acima; v83 gate acima; v81 gate acima; v72
+		var _l64 := float(OS.get_environment("V64_LEN")) if OS.get_environment("V64_LEN") != "" else 0.20 # migra-v98 gate acima; migra-v94: aim-14+manga0,68/0,18 circulo menos vazio funda, retirada intacta (side20/up10 circulo vazio, sec85/far35 menores); AIM_SIDE_MM=-11 V64_R=0.76 V64_LEN=0.22 volta; migra-v92 gate acima; migra-v91 gate acima; migra-v88 gate acima; migra-v86 gate acima; migra-v83: manga R0,88/LEN0,24 anel labial legivel media/funda/retirada sem circulo bochecha (R1,0/LEN0,30 arco grande, sec75 apaga haste, gather/lift/flap sem ganho); V64_R=0.76 V64_LEN=0.16 volta; migra-v81 gate acima; migra-v80: manga mais curta/justa arco junto haste media/funda sem circulo bochecha (flap<12 afina perfil, hand58 linhas peito, lip50 quase nao move); V64_R=0.92 V64_LEN=0.30 volta
+		var _r64 := float(OS.get_environment("V64_R")) if OS.get_environment("V64_R") != "" else 0.72 # migra-v98 gate acima; migra-v94 gate acima; migra-v92 gate acima; migra-v91 gate acima; migra-v88 gate acima; v86 gate acima; v83 gate acima; v81 gate acima; v72
 		skirt = [
 			[0.05, 1.02 * _r64, skin, 0.0],
 			[0.0, 1.00 * _r64, lip.lerp(skin, 0.25), 0.0],
@@ -3624,7 +3624,7 @@ func _blow_mouth_entry(caxis: Vector3) -> Vector3:
 	var _eng := 0.5
 	if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
 		_eng = clampf(float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
-	var _aim_media := float(OS.get_environment("AIM_MEDIA_MM")) if OS.get_environment("AIM_MEDIA_MM") != "" else -6.0 # migra-v97: mira media -6+manga0,60/0,14 haste cruza circulo media, arco fecha funda, retirada centrada (aim+4 circulo vazio esquerda, aimconst-4 funda vazia, sec100/lift60 menores); AIM_MEDIA_MM=4 V64_R=0.68 V64_LEN=0.18 volta
+	var _aim_media := float(OS.get_environment("AIM_MEDIA_MM")) if OS.get_environment("AIM_MEDIA_MM") != "" else -10.0 # migra-v98: mira media -10+manga0,72/0,20 haste cruza circulo media, arco fecha funda, retirada centrada (aim-2 circulo vazio, aim-14 espinho retirada, lift60 circulo vazio funda); AIM_MEDIA_MM=-6 V64_R=0.60 V64_LEN=0.14 volta; migra-v97: mira media -6+manga0,60/0,14 haste cruza circulo media, arco fecha funda, retirada centrada (aim+4 circulo vazio esquerda, aimconst-4 funda vazia, sec100/lift60 menores); AIM_MEDIA_MM=4 V64_R=0.68 V64_LEN=0.18 volta
 	var _aim_deep := float(OS.get_environment("AIM_DEEP_MM")) if OS.get_environment("AIM_DEEP_MM") != "" else -14.0
 	var _aim_mm := float(_as_env) if _as_env != "" else lerpf(_aim_media, _aim_deep, smoothstep(0.88, 1.0, _eng))
 	entry += _side_aim * _aim_mm / 1000.0
