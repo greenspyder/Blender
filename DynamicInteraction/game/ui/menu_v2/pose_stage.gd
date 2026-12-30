@@ -1025,7 +1025,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					if along < 0.0:
 						var _el_env := _e_el
 						var _el := float(_el_env) if _el_env != "" else 0.45 # migra-v81: lift0,45+manga0,76/0,16 toco cone limpo sem serrilha e arco junto haste media/funda (lift52 afina agulha, k11/lip90 quase nao movem); EXT_LIFT=0.30 V64_R=0.84 V64_LEN=0.22 volta; migra-v77: lift0,30+flap15/12 toco le cilindro paralelo espinho curto media/funda/perfil/3q (flap10 afina, clamp70/ball2/cut80 piores, lift35 menor); EXT_LIFT=0.45 V73_FLAPCUT_MM=25 V73_FLAPRAD_MM=16 volta; migra-v73: lift0,45+flapcut45/24 toco le cilindro e arco labial aparece media/funda, perfil mais fino (0,55 afina/espinho no olho, rot65 racha haste, clamp65/115 piores); EXT_LIFT=0.32 V73_FLAPCUT_MM=0 volta; migra-v6 lift0,32
-						var _elf := float(OS.get_environment("V85_LIFT_FAR")) if OS.get_environment("V85_LIFT_FAR") != "" else 0.45 # migra-v90: sec0,85x1,18+far0,45 haste grossa media/funda ponta rombuda sem serrilha (side17up5 agulha, side11up9 serrilha, sleeve72 quase nao move, maos out/fwd nao movem); SEC_SIDE=0.92 SEC_UP=1.09 V85_LIFT_FAR=0.3 volta; migra-v85: lift cai longe do selo, tabua diagonal sai da bochecha e circulo labial aparece media/funda (far-1 desconecta, lift0/neg caverna, k4/rot35/side6/combo afinam); V85_LIFT_FAR=1 volta
+						var _elf := float(OS.get_environment("V85_LIFT_FAR")) if OS.get_environment("V85_LIFT_FAR") != "" else 0.35 # migra-v91: sec0,78x1,28+far0,35+manga0,68/0,18/lipk0,85 haste grossa rombuda funda/perfil, arco labial topo (sec90/far60/lift38 afina, side17up9 agulha media, sec80up9 notch funda); SEC_SIDE=0.85 SEC_UP=1.18 V85_LIFT_FAR=0.45 V64_R=0.60 V64_LEN=0.12 V66_LIPK=1 volta; migra-v90: sec0,85x1,18+far0,45 haste grossa media/funda ponta rombuda sem serrilha (side17up5 agulha, side11up9 serrilha, sleeve72 quase nao move, maos out/fwd nao movem); SEC_SIDE=0.92 SEC_UP=1.09 V85_LIFT_FAR=0.3 volta; migra-v85: lift cai longe do selo, tabua diagonal sai da bochecha e circulo labial aparece media/funda (far-1 desconecta, lift0/neg caverna, k4/rot35/side6/combo afinam); V85_LIFT_FAR=1 volta
 						center += upv * _el * lerpf(1.0, _elf, smoothstep(-0.030, -0.090, along)) * (-along) * _ew
 				# Mecanismo secao (massa34-mecanismo 2026-12-23):
 				# sonda bins: secao no selo mede 52x68 mm (oval
@@ -1054,8 +1054,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					* (1.0 - smoothstep(0.140, 0.180, along)))
 				var _ss_env := _e_ss
 				var _su_env := _e_su
-				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 0.85, _sec_w) # migra-v90 gate acima; migra-v88 gate acima; migra-v84: secao redistribuida area conservada 0,7x1,43 haste grossa/toco rombudo media/funda/perfil sem agulha (0,8/1,25 menor, 1,25/0,8 afina, side-2 blob, manga96 circulo bochecha); SEC_SIDE=1 SEC_UP=1 volta
-				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 1.18, _sec_w)
+				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 0.78, _sec_w) # migra-v90 gate acima; migra-v88 gate acima; migra-v84: secao redistribuida area conservada 0,7x1,43 haste grossa/toco rombudo media/funda/perfil sem agulha (0,8/1,25 menor, 1,25/0,8 afina, side-2 blob, manga96 circulo bochecha); SEC_SIDE=1 SEC_UP=1 volta
+				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 1.28, _sec_w)
 				var _dome_env := _e_dome
 				var _dome := float(_dome_env) if _dome_env != "" else 0.0 # peca-continua: cupula afinava antes de entrar
 				if _dome > 0.0 and along < 0.0:
@@ -2225,7 +2225,7 @@ func _make_lip_sleeve() -> ArrayMesh:
 	var length_s := float(OS.get_environment("SLEEVE_LEN")) if OS.get_environment("SLEEVE_LEN") != "" else 0.88
 	var inner_s := float(OS.get_environment("SLEEVE_IN")) if OS.get_environment("SLEEVE_IN") != "" else 1.0
 	var skin := Color(0.94, 0.72, 0.63)
-	var lip := Color(0.90, 0.58, 0.54).lerp(Color(0.62, 0.28, 0.30), clampf(float(OS.get_environment("V66_LIPK")) if OS.get_environment("V66_LIPK") != "" else 1.0, 0.0, 1.0)) # migra-v86: manga R0,64/LEN0,14/LIPK1 circulo labial menor sem alvo na bochecha media/funda, anel legivel (far15/50 tabua fica, nosleeve boca abre mas haste passa direita); V64_R=0.88 V64_LEN=0.24 V66_LIPK=0.7 volta; v72 manga mais justa/darker arco junto a haste media/funda sem circulo bochecha (capa toco dose teto, cut apaga externa, bh2 serrilha, hand58 linhas peito); V66_LIPK=0.55 V64_R=1 volta; v71 arco labial junto a haste sem circulo rosa na bochecha media/funda (R1,26/LIPK0,85 arco enorme, nosleeve boca fechada, r0,95 menor); V66_LIPK=0.85 V64_R=1.26 volta; v66 labio legivel
+	var lip := Color(0.90, 0.58, 0.54).lerp(Color(0.62, 0.28, 0.30), clampf(float(OS.get_environment("V66_LIPK")) if OS.get_environment("V66_LIPK") != "" else 0.85, 0.0, 1.0)) # migra-v86: manga R0,64/LEN0,14/LIPK1 circulo labial menor sem alvo na bochecha media/funda, anel legivel (far15/50 tabua fica, nosleeve boca abre mas haste passa direita); V64_R=0.88 V64_LEN=0.24 V66_LIPK=0.7 volta; v72 manga mais justa/darker arco junto a haste media/funda sem circulo bochecha (capa toco dose teto, cut apaga externa, bh2 serrilha, hand58 linhas peito); V66_LIPK=0.55 V64_R=1 volta; v71 arco labial junto a haste sem circulo rosa na bochecha media/funda (R1,26/LIPK0,85 arco enorme, nosleeve boca fechada, r0,95 menor); V66_LIPK=0.85 V64_R=1.26 volta; v66 labio legivel
 	var inner := Color(0.70, 0.36, 0.36)
 	# [z ao longo do eixo (negativo = p/ fora), raio, cor, peso flare]
 	# Arruela quase no plano do rim alargando p/ a face (cone longo
@@ -2241,8 +2241,8 @@ func _make_lip_sleeve() -> ArrayMesh:
 	if OS.get_environment("V64_SLEEVE") != "0":
 		# v64: manga curta de pele/labio ao longo da haste p/ fora
 		# (camera), afunilando ate encostar na haste; massa topo/base.
-		var _l64 := float(OS.get_environment("V64_LEN")) if OS.get_environment("V64_LEN") != "" else 0.12 # migra-v88 gate acima; migra-v86 gate acima; migra-v83: manga R0,88/LEN0,24 anel labial legivel media/funda/retirada sem circulo bochecha (R1,0/LEN0,30 arco grande, sec75 apaga haste, gather/lift/flap sem ganho); V64_R=0.76 V64_LEN=0.16 volta; migra-v81 gate acima; migra-v80: manga mais curta/justa arco junto haste media/funda sem circulo bochecha (flap<12 afina perfil, hand58 linhas peito, lip50 quase nao move); V64_R=0.92 V64_LEN=0.30 volta
-		var _r64 := float(OS.get_environment("V64_R")) if OS.get_environment("V64_R") != "" else 0.60 # migra-v88 gate acima; v86 gate acima; v83 gate acima; v81 gate acima; v72
+		var _l64 := float(OS.get_environment("V64_LEN")) if OS.get_environment("V64_LEN") != "" else 0.18 # migra-v91 gate acima; migra-v88 gate acima; migra-v86 gate acima; migra-v83: manga R0,88/LEN0,24 anel labial legivel media/funda/retirada sem circulo bochecha (R1,0/LEN0,30 arco grande, sec75 apaga haste, gather/lift/flap sem ganho); V64_R=0.76 V64_LEN=0.16 volta; migra-v81 gate acima; migra-v80: manga mais curta/justa arco junto haste media/funda sem circulo bochecha (flap<12 afina perfil, hand58 linhas peito, lip50 quase nao move); V64_R=0.92 V64_LEN=0.30 volta
+		var _r64 := float(OS.get_environment("V64_R")) if OS.get_environment("V64_R") != "" else 0.68 # migra-v91 gate acima; migra-v88 gate acima; v86 gate acima; v83 gate acima; v81 gate acima; v72
 		skirt = [
 			[0.05, 1.02 * _r64, skin, 0.0],
 			[0.0, 1.00 * _r64, lip.lerp(skin, 0.25), 0.0],
