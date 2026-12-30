@@ -2287,8 +2287,8 @@ func _make_lip_sleeve() -> ArrayMesh:
 					# a haste cobre esse arco. Raio um pouco maior
 					# e uns mm pra frente fecham sem arco na bochecha.
 					var _k := smoothstep(0.05, -0.75, ca)
-					rr = r * lerpf(1.0, 1.38, _k)
-					zz -= 0.42 * _k
+					rr = r * lerpf(1.0, float(OS.get_environment("V78_LEFT_R")) if OS.get_environment("V78_LEFT_R") != "" else 1.12, _k) # v78 arco esquerdo manga junto a haste sem espiral bochecha media/funda; V78_LEFT_R=1.38 V78_LEFT_Z=0.42 volta
+					zz -= (float(OS.get_environment("V78_LEFT_Z")) if OS.get_environment("V78_LEFT_Z") != "" else 0.20) * _k
 				var col: Color = ring[2]
 				if pi == 0 and sa < 0.0 and OS.get_environment("V64_SLEEVE") == "0":
 					# arco inferior colapsa p/ a haste: quem preenche
