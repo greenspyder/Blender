@@ -1109,8 +1109,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 						# (centroide longe do selo E fora do raio da haste); dose clamp/fan
 						# provou teto e ROOT_CUT apaga a externa. Cortar so o leque por
 						# centroide+raio mantem a haste; V73_FLAPCUT_MM=0 volta.
-						var _flap := (float(_e_flap) if _e_flap != "" else 15.0) / 1000.0 # migra-v77: flap15/12+lift0,30 (gate acima); migra-v74: flapcut25/16 capa/espinho toco mais curtos media/funda, arco labial aparece (35/28 quase nao move, sec115/lift50 rejeitados, 20/14 igual com mais corte); V73_FLAPCUT_MM=45 V73_FLAPRAD_MM=24 volta
-						var _flaprad := (float(_e_flaprad) if _e_flaprad != "" else 12.0) / 1000.0
+						var _flap := (float(_e_flap) if _e_flap != "" else 12.0) / 1000.0 # migra-v79: flap12/10+left1,0/0,10 espinho toco mais curto e arco junto haste media/funda (lift22 quase nao move); V73_FLAPCUT_MM=15 V73_FLAPRAD_MM=12 V78_LEFT_R=1.12 V78_LEFT_Z=0.20 volta; migra-v77: flap15/12+lift0,30 (gate acima); migra-v74: flapcut25/16 capa/espinho toco mais curtos media/funda, arco labial aparece (35/28 quase nao move, sec115/lift50 rejeitados, 20/14 igual com mais corte); V73_FLAPCUT_MM=45 V73_FLAPRAD_MM=24 volta
+						var _flaprad := (float(_e_flaprad) if _e_flaprad != "" else 10.0) / 1000.0
 						var _cen_along := (alongs[ia] + alongs[ib] + alongs[ic]) / 3.0
 						var _cen_rad := (radials[ia] + radials[ib] + radials[ic]) / 3.0
 						var _is_flap := _flap > 0.0 and _cen_along < -_flap and _cen_rad > _flaprad
@@ -2287,8 +2287,8 @@ func _make_lip_sleeve() -> ArrayMesh:
 					# a haste cobre esse arco. Raio um pouco maior
 					# e uns mm pra frente fecham sem arco na bochecha.
 					var _k := smoothstep(0.05, -0.75, ca)
-					rr = r * lerpf(1.0, float(OS.get_environment("V78_LEFT_R")) if OS.get_environment("V78_LEFT_R") != "" else 1.12, _k) # v78 arco esquerdo manga junto a haste sem espiral bochecha media/funda; V78_LEFT_R=1.38 V78_LEFT_Z=0.42 volta
-					zz -= (float(OS.get_environment("V78_LEFT_Z")) if OS.get_environment("V78_LEFT_Z") != "" else 0.20) * _k
+					rr = r * lerpf(1.0, float(OS.get_environment("V78_LEFT_R")) if OS.get_environment("V78_LEFT_R") != "" else 1.0, _k) # v79 gate acima; v78 arco esquerdo manga junto a haste sem espiral bochecha media/funda; V78_LEFT_R=1.38 V78_LEFT_Z=0.42 volta
+					zz -= (float(OS.get_environment("V78_LEFT_Z")) if OS.get_environment("V78_LEFT_Z") != "" else 0.10) * _k
 				var col: Color = ring[2]
 				if pi == 0 and sa < 0.0 and OS.get_environment("V64_SLEEVE") == "0":
 					# arco inferior colapsa p/ a haste: quem preenche
