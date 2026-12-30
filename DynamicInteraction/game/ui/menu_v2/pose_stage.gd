@@ -801,6 +801,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 	var _e_rrange := OS.get_environment("ROOT_RANGE_MM")
 	var _e_clampk := OS.get_environment("ROOT_CLAMP_K")
 	var _e_fan := OS.get_environment("ROOT_FAN_MM")
+	var _e_flap := OS.get_environment("V73_FLAPCUT_MM")
+	var _e_flaprad := OS.get_environment("V73_FLAPRAD_MM")
 	var _e_diam := OS.get_environment("PIECE_DIAM")
 	var _diam := float(_e_diam) if _e_diam != "" else 0.7 # Lucas 2026-12-29: peca 70% do diametro (folha diam julgada), comprimento/entrada 110 mantidos; PIECE_DIAM=1 volta ao original
 	var max_mm := 0.0
@@ -869,6 +871,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 			var outv := src.duplicate()
 			var alongs := PackedFloat32Array()
 			alongs.resize(src.size())
+			var radials := PackedFloat32Array()
+			radials.resize(src.size())
 			var outn: PackedVector3Array = (spack["n"] as PackedVector3Array).duplicate()
 			var is_ball: PackedByteArray = spack["ball"]
 			var dom_arr: PackedInt32Array = spack["dom"]
@@ -879,6 +883,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				var rel: Vector3 = world - origin
 				var along := rel.dot(axis)
 				alongs[vi] = along
+				radials[vi] = (rel - axis * along).length() * _diam
 				var dom: int = dom_arr[vi]
 				if _e_probe and canal_depth > 0.09:
 					var _bk := int(floor(along / 0.01))
@@ -1019,7 +1024,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# EXT_LIFT=0 volta.
 					if along < 0.0:
 						var _el_env := _e_el
-						var _el := float(_el_env) if _el_env != "" else 0.32 # migra-v6: boca migrada, lift 0,32 descobre base do anel da aba da raiz sem afinar; 0,25 menor, 0,4 haste sobe demais, EXT_LIFT=0.10 volta
+						var _el := float(_el_env) if _el_env != "" else 0.45 # migra-v73: lift0,45+flapcut45/24 toco le cilindro e arco labial aparece media/funda, perfil mais fino (0,55 afina/espinho no olho, rot65 racha haste, clamp65/115 piores); EXT_LIFT=0.32 V73_FLAPCUT_MM=0 volta; migra-v6 lift0,32
 						center += upv * _el * (-along) * _ew
 				# Mecanismo secao (massa34-mecanismo 2026-12-23):
 				# sonda bins: secao no selo mede 52x68 mm (oval
@@ -1100,7 +1105,16 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 						# boca/queixo; all-balls escondido nao bastava.
 						var _cut := (float(_e_cut) if _e_cut != "" else 0.0) / 1000.0
 						var _root_far := _cut > 0.0 and (alongs[ia] < -_cut or alongs[ib] < -_cut or alongs[ic] < -_cut)
-						if _nb < _bh and not _root_far:
+						# migra-v73: capa/espinho do toco = triangulos longos do leque da raiz
+						# (centroide longe do selo E fora do raio da haste); dose clamp/fan
+						# provou teto e ROOT_CUT apaga a externa. Cortar so o leque por
+						# centroide+raio mantem a haste; V73_FLAPCUT_MM=0 volta.
+						var _flap := (float(_e_flap) if _e_flap != "" else 45.0) / 1000.0
+						var _flaprad := (float(_e_flaprad) if _e_flaprad != "" else 24.0) / 1000.0
+						var _cen_along := (alongs[ia] + alongs[ib] + alongs[ic]) / 3.0
+						var _cen_rad := (radials[ia] + radials[ib] + radials[ic]) / 3.0
+						var _is_flap := _flap > 0.0 and _cen_along < -_flap and _cen_rad > _flaprad
+						if _nb < _bh and not _root_far and not _is_flap:
 							nidx.append(ia)
 							nidx.append(ib)
 							nidx.append(ic)
