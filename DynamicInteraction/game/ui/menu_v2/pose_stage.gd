@@ -2781,9 +2781,13 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_lip_sleeve.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_lip_sleeve)
 	_lip_sleeve.visible = OS.get_environment("SLEEVE") != "0"
+	var _slv_side := float(OS.get_environment("V110_SLV_SIDE")) if OS.get_environment("V110_SLV_SIDE") != "" else -0.08 # migra-v110: manga centrada na haste (offset -0,16*ring_r deslocava arco p/ esquerda vazio; side0/down/r82/cut160-190 rejeitados); V110_SLV_SIDE=0.16 V110_SLV_UP=0 volta
+	var _slv_up := float(OS.get_environment("V110_SLV_UP")) if OS.get_environment("V110_SLV_UP") != "" else -0.07 # migra-v110 gate acima
+	var _slv_rd := float(OS.get_environment("V110_SLV_R_DEEP")) if OS.get_environment("V110_SLV_R_DEEP") != "" else 1.0
+	var _slv_rf := lerpf(1.0, _slv_rd, smoothstep(0.090, 0.109, float(_canal_state.get("depth", 0.0))))
 	_lip_sleeve.global_transform = Transform3D(
-		Basis(side * ring_r, upv * ring_r * 0.92, axis * ring_r),
-		rim_c + axis * 0.004 - side * ring_r * 0.16)
+		Basis(side * ring_r * _slv_rf, upv * ring_r * 0.92 * _slv_rf, axis * ring_r),
+		rim_c + axis * 0.004 - side * ring_r * _slv_side + upv * ring_r * _slv_up)
 	if _lip_sleeve.material_override is ShaderMaterial:
 		var _sleeve_dose := 1.0
 		if OS.get_environment("V64_SLEEVE") != "0":
