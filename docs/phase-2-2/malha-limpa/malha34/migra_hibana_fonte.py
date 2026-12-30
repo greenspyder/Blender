@@ -730,6 +730,24 @@ if E('MIGRA_V65', 1):
         if _n65.get('mesh') == 7 and 'weights' in _n65:
             _n65['weights'].append(0.0)
     print("v65 manga", int((_w65 > 0.4).sum()), "zmax", round(float(_dz65.max()) * 1000, 1))
+# MIGRA_V76 olho perfil (2026-12-29): sonda esconder provou a
+# lasca branca do perfil media/funda = prim eye.white exposta
+# lateralmente atras da iris (branco x +-73mm x iris +-63mm);
+# dose palpebra/cull/recess runtime nao moveu (v75). Rota fonte
+# julgada na folha: recuar o branco 10mm em z (DZ) some a ponta
+# da lasca no perfil sem tocar frente/neutra; encolher x (SX
+# 0,65) matava os cantos brancos de frente e a lasca ficava --
+# rejeitado. MIGRA_V76=0 volta byte-identico.
+if E('MIGRA_V76', 1):
+    _pr76 = g['meshes'][7]['primitives'][2]
+    _p76 = acc(g, binb, _pr76['attributes']['POSITION']).astype(np.float64)
+    _sx76 = E('MIGRA_V76_SX', 1.0)
+    _cen76 = np.sign(_p76[:, 0]) * 0.050
+    _p76[:, 0] = _cen76 + (_p76[:, 0] - _cen76) * _sx76
+    _lat76 = np.clip(np.abs(_p76[:, 0]) - 0.052, 0.0, None)
+    _p76[:, 2] -= E('MIGRA_V76_ZK', 0.35) * _lat76 + E('MIGRA_V76_DZ', 0.010)
+    write_pos(7, 2, _p76.astype(np.float32))
+    print("v76 eye.white sx", _sx76, "xmax", round(float(np.abs(_p76[:, 0]).max()) * 1000, 1))
 # identidade opcional: cabelo preto / olho marrom sobre forma fonte
 if E('MIGRA_HAIR_DARK',1):
     for m in g['materials']:
