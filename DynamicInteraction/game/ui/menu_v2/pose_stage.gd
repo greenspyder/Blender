@@ -1053,8 +1053,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					* (1.0 - smoothstep(0.140, 0.180, along)))
 				var _ss_env := _e_ss
 				var _su_env := _e_su
-				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 1.0, _sec_w) # peca-continua: secao original sem redistribuir/afinar
-				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 1.0, _sec_w)
+				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 0.7, _sec_w) # migra-v84: secao redistribuida area conservada 0,7x1,43 haste grossa/toco rombudo media/funda/perfil sem agulha (0,8/1,25 menor, 1,25/0,8 afina, side-2 blob, manga96 circulo bochecha); SEC_SIDE=1 SEC_UP=1 volta
+				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 1.43, _sec_w)
 				var _dome_env := _e_dome
 				var _dome := float(_dome_env) if _dome_env != "" else 0.0 # peca-continua: cupula afinava antes de entrar
 				if _dome > 0.0 and along < 0.0:
