@@ -934,7 +934,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				# profundidade/along, sem mover centro nem rasgar (mesma
 				# topologia); retirada rasa intacta. ROOT_GATHER=0 volta.
 				var _rg_env := _e_rg
-				var _rg := float(_rg_env) if _rg_env != "" else 1.0
+				var _rg := float(_rg_env) if _rg_env != "" else 1.3 # migra-v82: gather1,3+up4 toco cilindro rombudo sem agulha media/funda (side8 apaga externa, side16 rasga perfil, gather0,6 engrossa); EXT_UP_MM=7 ROOT_GATHER=1 volta
 				if _rg > 0.0 and along < -0.012:
 					var _rlen := Vector2(r_side, r_up).length()
 					var _cap_env := _e_cap
@@ -1006,7 +1006,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					var _es := (float(_es_env) if _es_env != "" else -12.0 * _diam) / 1000.0 # migra-v36: EXT_SIDE -12 centra a secao no anel migrado e descobre arco esquerdo media/funda; -8 menor, -16 desloca demais, EXT_SIDE_MM=0 volta
 					center -= side * _es * _cw
 					var _eu_env := _e_eu
-					var _eu := (float(_eu_env) if _eu_env != "" else 10.0 * _diam) / 1000.0 # migra-v37: EXT_UP 10 centra o extent vertical (up -51/+25) e arredonda a aba pontuda do toco media/funda sem cobrir arco esquerdo; 14/18 sobem a mira e cobrem o arco, EXT_UP_MM=0 volta
+					var _eu := (float(_eu_env) if _eu_env != "" else 5.714 * _diam) / 1000.0 # migra-v82 gate acima; migra-v37: EXT_UP 10 centra o extent vertical (up -51/+25) e arredonda a aba pontuda do toco media/funda sem cobrir arco esquerdo; 14/18 sobem a mira e cobrem o arco, EXT_UP_MM=0 volta
 					center += upv * _eu * _cw
 					# SEC_IN tambem centra o extent no plato inserido
 					# (o _cw antigo morre 20 mm dentro e a secao oval
