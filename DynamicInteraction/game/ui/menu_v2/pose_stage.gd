@@ -1024,7 +1024,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# EXT_LIFT=0 volta.
 					if along < 0.0:
 						var _el_env := _e_el
-						var _el := float(_el_env) if _el_env != "" else 0.45 # migra-v73: lift0,45+flapcut45/24 toco le cilindro e arco labial aparece media/funda, perfil mais fino (0,55 afina/espinho no olho, rot65 racha haste, clamp65/115 piores); EXT_LIFT=0.32 V73_FLAPCUT_MM=0 volta; migra-v6 lift0,32
+						var _el := float(_el_env) if _el_env != "" else 0.30 # migra-v77: lift0,30+flap15/12 toco le cilindro paralelo espinho curto media/funda/perfil/3q (flap10 afina, clamp70/ball2/cut80 piores, lift35 menor); EXT_LIFT=0.45 V73_FLAPCUT_MM=25 V73_FLAPRAD_MM=16 volta; migra-v73: lift0,45+flapcut45/24 toco le cilindro e arco labial aparece media/funda, perfil mais fino (0,55 afina/espinho no olho, rot65 racha haste, clamp65/115 piores); EXT_LIFT=0.32 V73_FLAPCUT_MM=0 volta; migra-v6 lift0,32
 						center += upv * _el * (-along) * _ew
 				# Mecanismo secao (massa34-mecanismo 2026-12-23):
 				# sonda bins: secao no selo mede 52x68 mm (oval
@@ -1109,8 +1109,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 						# (centroide longe do selo E fora do raio da haste); dose clamp/fan
 						# provou teto e ROOT_CUT apaga a externa. Cortar so o leque por
 						# centroide+raio mantem a haste; V73_FLAPCUT_MM=0 volta.
-						var _flap := (float(_e_flap) if _e_flap != "" else 25.0) / 1000.0 # migra-v74: flapcut25/16 capa/espinho toco mais curtos media/funda, arco labial aparece (35/28 quase nao move, sec115/lift50 rejeitados, 20/14 igual com mais corte); V73_FLAPCUT_MM=45 V73_FLAPRAD_MM=24 volta
-						var _flaprad := (float(_e_flaprad) if _e_flaprad != "" else 16.0) / 1000.0
+						var _flap := (float(_e_flap) if _e_flap != "" else 15.0) / 1000.0 # migra-v77: flap15/12+lift0,30 (gate acima); migra-v74: flapcut25/16 capa/espinho toco mais curtos media/funda, arco labial aparece (35/28 quase nao move, sec115/lift50 rejeitados, 20/14 igual com mais corte); V73_FLAPCUT_MM=45 V73_FLAPRAD_MM=24 volta
+						var _flaprad := (float(_e_flaprad) if _e_flaprad != "" else 12.0) / 1000.0
 						var _cen_along := (alongs[ia] + alongs[ib] + alongs[ic]) / 3.0
 						var _cen_rad := (radials[ia] + radials[ib] + radials[ic]) / 3.0
 						var _is_flap := _flap > 0.0 and _cen_along < -_flap and _cen_rad > _flaprad
