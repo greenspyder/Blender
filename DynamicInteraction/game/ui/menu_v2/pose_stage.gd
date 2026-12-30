@@ -1109,8 +1109,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 						# (centroide longe do selo E fora do raio da haste); dose clamp/fan
 						# provou teto e ROOT_CUT apaga a externa. Cortar so o leque por
 						# centroide+raio mantem a haste; V73_FLAPCUT_MM=0 volta.
-						var _flap := (float(_e_flap) if _e_flap != "" else 45.0) / 1000.0
-						var _flaprad := (float(_e_flaprad) if _e_flaprad != "" else 24.0) / 1000.0
+						var _flap := (float(_e_flap) if _e_flap != "" else 25.0) / 1000.0 # migra-v74: flapcut25/16 capa/espinho toco mais curtos media/funda, arco labial aparece (35/28 quase nao move, sec115/lift50 rejeitados, 20/14 igual com mais corte); V73_FLAPCUT_MM=45 V73_FLAPRAD_MM=24 volta
+						var _flaprad := (float(_e_flaprad) if _e_flaprad != "" else 16.0) / 1000.0
 						var _cen_along := (alongs[ia] + alongs[ib] + alongs[ic]) / 3.0
 						var _cen_rad := (radials[ia] + radials[ib] + radials[ic]) / 3.0
 						var _is_flap := _flap > 0.0 and _cen_along < -_flap and _cen_rad > _flaprad
