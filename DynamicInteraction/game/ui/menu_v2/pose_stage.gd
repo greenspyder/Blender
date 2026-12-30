@@ -1024,7 +1024,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 						# (K2/K8/sat sem corte/manga menor/aim rejeitados folha;
 						# media/retirada intactas). V101_PHASE=0 volta.
 						var _v101 := OS.get_environment("V101_PHASE") != "0"
-						var _sat := float(OS.get_environment("V101_SAT_MM")) if OS.get_environment("V101_SAT_MM") != "" else (lerpf(0.0, 20.0, smoothstep(0.098, 0.109, canal_depth)) if _v101 else 0.0)
+						var _sat := float(OS.get_environment("V101_SAT_MM")) if OS.get_environment("V101_SAT_MM") != "" else ((lerpf(0.0, 20.0, smoothstep(0.082, 0.109, canal_depth)) if OS.get_environment("V103_PHASE") != "0" else lerpf(0.0, 20.0, smoothstep(0.098, 0.109, canal_depth))) if _v101 else 0.0) # migra-v103: sat ja na media (cone externo some, toco rombudo; slv50/aim42/left08/sat20/cut150-170 rejeitados); V103_PHASE=0 volta
 						if _sat > 0.0:
 							var _exc := -_cl - along
 							var _l := _sat / 1000.0
@@ -1159,7 +1159,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 						# Massa 3/4: triangulos mistos balls+haste (rmax
 						# 84-104 mm do eixo) formavam lamina marrom sobre
 						# boca/queixo; all-balls escondido nao bastava.
-						var _cut := (float(_e_cut) if _e_cut != "" else (lerpf(200.0, 120.0, smoothstep(0.098, 0.109, canal_depth)) if OS.get_environment("V101_PHASE") != "0" else 0.0)) / 1000.0 # migra-v101 gate acima
+						var _cut := (float(_e_cut) if _e_cut != "" else ((lerpf(lerpf(200.0, 135.0, smoothstep(0.060, 0.095, canal_depth)), 120.0, smoothstep(0.098, 0.109, canal_depth)) if OS.get_environment("V103_PHASE") != "0" else lerpf(200.0, 120.0, smoothstep(0.098, 0.109, canal_depth))) if OS.get_environment("V101_PHASE") != "0" else 0.0)) / 1000.0 # migra-v103: corte 135 ja na media, 120 funda, retirada intacta; V103_PHASE=0 volta; migra-v101 gate acima
 						var _root_far := _cut > 0.0 and (alongs[ia] < -_cut or alongs[ib] < -_cut or alongs[ic] < -_cut)
 						# migra-v73: capa/espinho do toco = triangulos longos do leque da raiz
 						# (centroide longe do selo E fora do raio da haste); dose clamp/fan
