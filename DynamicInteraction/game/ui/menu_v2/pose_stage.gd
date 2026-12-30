@@ -3679,9 +3679,11 @@ func _blow_mouth_entry(caxis: Vector3) -> Vector3:
 	var _eng := 0.5
 	if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
 		_eng = clampf(float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
-	var _aim_media := float(OS.get_environment("AIM_MEDIA_MM")) if OS.get_environment("AIM_MEDIA_MM") != "" else -6.0 # migra-v102 gate acima; migra-v99 gate acima; migra-v98: mira media -10+manga0,72/0,20 haste cruza circulo media, arco fecha funda, retirada centrada (aim-2 circulo vazio, aim-14 espinho retirada, lift60 circulo vazio funda); AIM_MEDIA_MM=-6 V64_R=0.60 V64_LEN=0.14 volta; migra-v97: mira media -6+manga0,60/0,14 haste cruza circulo media, arco fecha funda, retirada centrada (aim+4 circulo vazio esquerda, aimconst-4 funda vazia, sec100/lift60 menores); AIM_MEDIA_MM=4 V64_R=0.68 V64_LEN=0.18 volta
-	var _aim_deep := float(OS.get_environment("AIM_DEEP_MM")) if OS.get_environment("AIM_DEEP_MM") != "" else -10.0 # migra-v102 gate acima; migra-v99 gate acima
+	var _aim_media := float(OS.get_environment("AIM_MEDIA_MM")) if OS.get_environment("AIM_MEDIA_MM") != "" else -14.0 # migra-v104: mira -14/-20 com fase engajamento centra haste no circulo media/funda sem vazar retirada (Lucas mirando ao lado; aim+8/+16 circulo vazio, side26/slv52/slvside quase nao movem, nosleeve prova circulo pele); AIM_MEDIA_MM=-6 AIM_DEEP_MM=-10 V104_AIM_PHASE=0 volta; migra-v102 gate acima; migra-v99 gate acima; migra-v98: mira media -10+manga0,72/0,20 haste cruza circulo media, arco fecha funda, retirada centrada (aim-2 circulo vazio, aim-14 espinho retirada, lift60 circulo vazio funda); AIM_MEDIA_MM=-6 V64_R=0.60 V64_LEN=0.14 volta; migra-v97: mira media -6+manga0,60/0,14 haste cruza circulo media, arco fecha funda, retirada centrada (aim+4 circulo vazio esquerda, aimconst-4 funda vazia, sec100/lift60 menores); AIM_MEDIA_MM=4 V64_R=0.68 V64_LEN=0.18 volta
+	var _aim_deep := float(OS.get_environment("AIM_DEEP_MM")) if OS.get_environment("AIM_DEEP_MM") != "" else -20.0 # migra-v104 gate acima; migra-v102 gate acima; migra-v99 gate acima
 	var _aim_mm := float(_as_env) if _as_env != "" else lerpf(_aim_media, _aim_deep, smoothstep(0.88, 1.0, _eng))
+	if _as_env == "" and OS.get_environment("V104_AIM_PHASE") != "0":
+		_aim_mm = lerpf(-6.0, _aim_mm, smoothstep(0.060, 0.090, float(_canal_state.get("depth", 0.0)))) # migra-v104: retirada mantem -6, media/funda -14/-20 por profundidade
 	entry += _side_aim * _aim_mm / 1000.0
 	# A fenda da pele e o loop da fonte nao sao o mesmo centro: na
 	# funda o loop sai ~10 mm para o lado da fenda e a haste, mirada
