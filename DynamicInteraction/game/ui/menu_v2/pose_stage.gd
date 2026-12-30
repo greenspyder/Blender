@@ -2748,13 +2748,13 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var rim_env := OS.get_environment("RIM_TORUS")
 	var rim_on := rim_env == "" or float(rim_env) > 0.5
 	var rim_s_env := OS.get_environment("RIM_S")
-	var rim_s := float(rim_s_env) if rim_s_env != "" else 0.85 # v63 rim labial frente cilindro; RIM_S=0.72 volta # noite2: 1.25 lia arco rosa solto; 2026-12-23: 0.9 ainda lia oval rosa na funda perfil, 0.72 ancora no contato (sonda ring, folha cand2)
+	var rim_s := float(rim_s_env) if rim_s_env != "" else 0.65 # migra-v105: rim0,65/out8+aim-18/-26 arco rosa acima boca menor e haste centrada media/funda (cut160 lamina, slv72 circulo vazio, aim-10/-16 vazio); RIM_S=0.85 RIM_OUT=0.018 AIM_MEDIA_MM=-14 AIM_DEEP_MM=-20 volta # v63 rim labial frente cilindro; RIM_S=0.72 volta # noite2: 1.25 lia arco rosa solto; 2026-12-23: 0.9 ainda lia oval rosa na funda perfil, 0.72 ancora no contato (sonda ring, folha cand2)
 	var rim_basis := Basis(side * ring_r * rim_s, upv * ring_r * 0.92 * rim_s, axis * ring_r * 0.72 * rim_s)
 	var lip_pull := _phys_value("lip_pull", 0.0)
 	var rim_cam_env := OS.get_environment("RIM_CAM")
 	var rim_cam := float(rim_cam_env) if rim_cam_env != "" else 0.0 # noite2: deslocar p/ camera soltava o arco da bochecha
 	var rim_out_env := OS.get_environment("RIM_OUT")
-	var rim_out := float(rim_out_env) if rim_out_env != "" else 0.018 # v63; RIM_OUT=0.006 volta # noite2: 0.020 projetava o rim p/ fora do plano labial
+	var rim_out := float(rim_out_env) if rim_out_env != "" else 0.008 # migra-v105 gate acima; v63; RIM_OUT=0.006 volta # noite2: 0.020 projetava o rim p/ fora do plano labial
 	# Rim/sleeve/lingua/saliva ancoram em seal_c (secao real no
 	# plano labial); canal/pin seguem no origin legado.
 	var seal_c: Vector3 = fr.get("seal_c", origin)
@@ -3679,8 +3679,8 @@ func _blow_mouth_entry(caxis: Vector3) -> Vector3:
 	var _eng := 0.5
 	if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
 		_eng = clampf(float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
-	var _aim_media := float(OS.get_environment("AIM_MEDIA_MM")) if OS.get_environment("AIM_MEDIA_MM") != "" else -14.0 # migra-v104: mira -14/-20 com fase engajamento centra haste no circulo media/funda sem vazar retirada (Lucas mirando ao lado; aim+8/+16 circulo vazio, side26/slv52/slvside quase nao movem, nosleeve prova circulo pele); AIM_MEDIA_MM=-6 AIM_DEEP_MM=-10 V104_AIM_PHASE=0 volta; migra-v102 gate acima; migra-v99 gate acima; migra-v98: mira media -10+manga0,72/0,20 haste cruza circulo media, arco fecha funda, retirada centrada (aim-2 circulo vazio, aim-14 espinho retirada, lift60 circulo vazio funda); AIM_MEDIA_MM=-6 V64_R=0.60 V64_LEN=0.14 volta; migra-v97: mira media -6+manga0,60/0,14 haste cruza circulo media, arco fecha funda, retirada centrada (aim+4 circulo vazio esquerda, aimconst-4 funda vazia, sec100/lift60 menores); AIM_MEDIA_MM=4 V64_R=0.68 V64_LEN=0.18 volta
-	var _aim_deep := float(OS.get_environment("AIM_DEEP_MM")) if OS.get_environment("AIM_DEEP_MM") != "" else -20.0 # migra-v104 gate acima; migra-v102 gate acima; migra-v99 gate acima
+	var _aim_media := float(OS.get_environment("AIM_MEDIA_MM")) if OS.get_environment("AIM_MEDIA_MM") != "" else -18.0 # migra-v105 gate acima; migra-v104: mira -14/-20 com fase engajamento centra haste no circulo media/funda sem vazar retirada (Lucas mirando ao lado; aim+8/+16 circulo vazio, side26/slv52/slvside quase nao movem, nosleeve prova circulo pele); AIM_MEDIA_MM=-6 AIM_DEEP_MM=-10 V104_AIM_PHASE=0 volta; migra-v102 gate acima; migra-v99 gate acima; migra-v98: mira media -10+manga0,72/0,20 haste cruza circulo media, arco fecha funda, retirada centrada (aim-2 circulo vazio, aim-14 espinho retirada, lift60 circulo vazio funda); AIM_MEDIA_MM=-6 V64_R=0.60 V64_LEN=0.14 volta; migra-v97: mira media -6+manga0,60/0,14 haste cruza circulo media, arco fecha funda, retirada centrada (aim+4 circulo vazio esquerda, aimconst-4 funda vazia, sec100/lift60 menores); AIM_MEDIA_MM=4 V64_R=0.68 V64_LEN=0.18 volta
+	var _aim_deep := float(OS.get_environment("AIM_DEEP_MM")) if OS.get_environment("AIM_DEEP_MM") != "" else -26.0 # migra-v105 gate acima; migra-v104 gate acima; migra-v102 gate acima; migra-v99 gate acima
 	var _aim_mm := float(_as_env) if _as_env != "" else lerpf(_aim_media, _aim_deep, smoothstep(0.88, 1.0, _eng))
 	if _as_env == "" and OS.get_environment("V104_AIM_PHASE") != "0":
 		_aim_mm = lerpf(-6.0, _aim_mm, smoothstep(0.060, 0.090, float(_canal_state.get("depth", 0.0)))) # migra-v104: retirada mantem -6, media/funda -14/-20 por profundidade
