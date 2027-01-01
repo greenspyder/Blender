@@ -2748,13 +2748,13 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var rim_env := OS.get_environment("RIM_TORUS")
 	var rim_on := rim_env == "" or float(rim_env) > 0.5
 	var rim_s_env := OS.get_environment("RIM_S")
-	var rim_s := float(rim_s_env) if rim_s_env != "" else 0.72 # migra-v121 gate acima # migra-v120 gate acima # migra-v109 gate acima; migra-v108 gate acima; migra-v106 gate acima; migra-v105: rim0,65/out8+aim-18/-26 arco rosa acima boca menor e haste centrada media/funda (cut160 lamina, slv72 circulo vazio, aim-10/-16 vazio); RIM_S=0.85 RIM_OUT=0.018 AIM_MEDIA_MM=-14 AIM_DEEP_MM=-20 volta # v63 rim labial frente cilindro; RIM_S=0.72 volta # noite2: 1.25 lia arco rosa solto; 2026-12-23: 0.9 ainda lia oval rosa na funda perfil, 0.72 ancora no contato (sonda ring, folha cand2)
+	var rim_s := float(rim_s_env) if rim_s_env != "" else 0.62 # migra-v124: rimout0,042+rim0,62 arco labial completo justo funda/media sem anel solto (rim52 anel solto queixo, slv24/up06/aim62/side14 quase nao movem); RIM_OUT=0.032 RIM_S=0.72 volta # migra-v121 gate acima # migra-v120 gate acima # migra-v109 gate acima; migra-v108 gate acima; migra-v106 gate acima; migra-v105: rim0,65/out8+aim-18/-26 arco rosa acima boca menor e haste centrada media/funda (cut160 lamina, slv72 circulo vazio, aim-10/-16 vazio); RIM_S=0.85 RIM_OUT=0.018 AIM_MEDIA_MM=-14 AIM_DEEP_MM=-20 volta # v63 rim labial frente cilindro; RIM_S=0.72 volta # noite2: 1.25 lia arco rosa solto; 2026-12-23: 0.9 ainda lia oval rosa na funda perfil, 0.72 ancora no contato (sonda ring, folha cand2)
 	var rim_basis := Basis(side * ring_r * rim_s, upv * ring_r * 0.92 * rim_s, axis * ring_r * 0.72 * rim_s)
 	var lip_pull := _phys_value("lip_pull", 0.0)
 	var rim_cam_env := OS.get_environment("RIM_CAM")
 	var rim_cam := float(rim_cam_env) if rim_cam_env != "" else 0.0 # noite2: deslocar p/ camera soltava o arco da bochecha
 	var rim_out_env := OS.get_environment("RIM_OUT")
-	var rim_out := float(rim_out_env) if rim_out_env != "" else 0.032 # migra-v123: aim2/-2+rimout0,032 arco labial completo media/funda (aim2/rim26/slv04/up4/combo/gripnear/lift60 menores ou sem ganho); AIM_MEDIA_MM=-6 AIM_DEEP_MM=-10 RIM_OUT=0.02 volta # migra-v122 gate acima # migra-v120 gate acima # migra-v106 gate acima; migra-v105 gate acima; v63; RIM_OUT=0.006 volta # noite2: 0.020 projetava o rim p/ fora do plano labial
+	var rim_out := float(rim_out_env) if rim_out_env != "" else 0.042 # migra-v124 gate acima # migra-v123: aim2/-2+rimout0,032 arco labial completo media/funda (aim2/rim26/slv04/up4/combo/gripnear/lift60 menores ou sem ganho); AIM_MEDIA_MM=-6 AIM_DEEP_MM=-10 RIM_OUT=0.02 volta # migra-v122 gate acima # migra-v120 gate acima # migra-v106 gate acima; migra-v105 gate acima; v63; RIM_OUT=0.006 volta # noite2: 0.020 projetava o rim p/ fora do plano labial
 	# Rim/sleeve/lingua/saliva ancoram em seal_c (secao real no
 	# plano labial); canal/pin seguem no origin legado.
 	var seal_c: Vector3 = fr.get("seal_c", origin)
