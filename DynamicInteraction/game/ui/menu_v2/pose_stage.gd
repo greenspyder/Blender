@@ -2758,8 +2758,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Rim/sleeve/lingua/saliva ancoram em seal_c (secao real no
 	# plano labial); canal/pin seguem no origin legado.
 	var seal_c: Vector3 = fr.get("seal_c", origin)
-	var rim_up := float(OS.get_environment("RIM_UP")) if OS.get_environment("RIM_UP") != "" else 0.14 # migra-v128: centro do circulo pendurava abaixo da haste na media; subir 0,14*ring_r centra sem anel solto; gate acima
-	var rim_side := float(OS.get_environment("RIM_SIDE")) if OS.get_environment("RIM_SIDE") != "" else 0.0 # migra-v128 sonda idem lateral; RIM_SIDE=0 volta
+	var rim_up := float(OS.get_environment("RIM_UP")) if OS.get_environment("RIM_UP") != "" else 0.20 # migra-v129: rimside0,18+rimup0,20 circulo labial justo centrado na haste funda/media oval vazio esquerda menor sem tubo perfil (rs26/rs22 anel pendura media, rsm10 vazio maior, combo2 pendura, combo3 faixa forte); RIM_SIDE=0 RIM_UP=0.14 volta # migra-v128: centro do circulo pendurava abaixo da haste na media; subir 0,14*ring_r centra sem anel solto; gate acima
+	var rim_side := float(OS.get_environment("RIM_SIDE")) if OS.get_environment("RIM_SIDE") != "" else 0.18 # migra-v129 gate acima
 	var rim_c: Vector3 = seal_c - axis * (rim_out + 0.003 * maxf(lip_pull, 0.0)) + cam_radial0 * ring_r * rim_cam + upv * ring_r * rim_up + side * ring_r * rim_side
 	_lip_ring.visible = rim_on
 	_lip_ring.global_transform = Transform3D(rim_basis, rim_c)
