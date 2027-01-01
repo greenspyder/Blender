@@ -2748,7 +2748,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var rim_env := OS.get_environment("RIM_TORUS")
 	var rim_on := rim_env == "" or float(rim_env) > 0.5
 	var rim_s_env := OS.get_environment("RIM_S")
-	var rim_s := float(rim_s_env) if rim_s_env != "" else 0.58 # migra-v127: rimout0,05+rim0,58+side-14,25+left0,79 circulo labial completo justo media arco cheio funda sem anel solto/tubo perfil (left74/slv06/aim62/r84 quase nao movem, rim5855 anel solto queixo, combo3 anel pendura media, combo5 arco so direita); EXT_SIDE_MM=-15 V78_LEFT_R=0.82 RIM_S=0.62 RIM_OUT=0.042 volta # migra-v124: rimout0,042+rim0,62 arco labial completo justo funda/media sem anel solto (rim52 anel solto queixo, slv24/up06/aim62/side14 quase nao movem); RIM_OUT=0.032 RIM_S=0.72 volta # migra-v121 gate acima # migra-v120 gate acima # migra-v109 gate acima; migra-v108 gate acima; migra-v106 gate acima; migra-v105: rim0,65/out8+aim-18/-26 arco rosa acima boca menor e haste centrada media/funda (cut160 lamina, slv72 circulo vazio, aim-10/-16 vazio); RIM_S=0.85 RIM_OUT=0.018 AIM_MEDIA_MM=-14 AIM_DEEP_MM=-20 volta # v63 rim labial frente cilindro; RIM_S=0.72 volta # noite2: 1.25 lia arco rosa solto; 2026-12-23: 0.9 ainda lia oval rosa na funda perfil, 0.72 ancora no contato (sonda ring, folha cand2)
+	var rim_s := float(rim_s_env) if rim_s_env != "" else 0.54 # migra-v128: rimup0,14+rim0,54 circulo labial justo centrado na haste media sem pendurar no queixo arco envolvendo funda sem tubo perfil (rimout058 anel solto, rim54/side135/slvup06/slvside06/rdeep80/left76/r84 menores, rimup20 faixa forte, combo4 pendura); RIM_UP=0 RIM_S=0.58 volta # migra-v127: rimout0,05+rim0,58+side-14,25+left0,79 circulo labial completo justo media arco cheio funda sem anel solto/tubo perfil (left74/slv06/aim62/r84 quase nao movem, rim5855 anel solto queixo, combo3 anel pendura media, combo5 arco so direita); EXT_SIDE_MM=-15 V78_LEFT_R=0.82 RIM_S=0.62 RIM_OUT=0.042 volta # migra-v124: rimout0,042+rim0,62 arco labial completo justo funda/media sem anel solto (rim52 anel solto queixo, slv24/up06/aim62/side14 quase nao movem); RIM_OUT=0.032 RIM_S=0.72 volta # migra-v121 gate acima # migra-v120 gate acima # migra-v109 gate acima; migra-v108 gate acima; migra-v106 gate acima; migra-v105: rim0,65/out8+aim-18/-26 arco rosa acima boca menor e haste centrada media/funda (cut160 lamina, slv72 circulo vazio, aim-10/-16 vazio); RIM_S=0.85 RIM_OUT=0.018 AIM_MEDIA_MM=-14 AIM_DEEP_MM=-20 volta # v63 rim labial frente cilindro; RIM_S=0.72 volta # noite2: 1.25 lia arco rosa solto; 2026-12-23: 0.9 ainda lia oval rosa na funda perfil, 0.72 ancora no contato (sonda ring, folha cand2)
 	var rim_basis := Basis(side * ring_r * rim_s, upv * ring_r * 0.92 * rim_s, axis * ring_r * 0.72 * rim_s)
 	var lip_pull := _phys_value("lip_pull", 0.0)
 	var rim_cam_env := OS.get_environment("RIM_CAM")
@@ -2758,7 +2758,9 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Rim/sleeve/lingua/saliva ancoram em seal_c (secao real no
 	# plano labial); canal/pin seguem no origin legado.
 	var seal_c: Vector3 = fr.get("seal_c", origin)
-	var rim_c: Vector3 = seal_c - axis * (rim_out + 0.003 * maxf(lip_pull, 0.0)) + cam_radial0 * ring_r * rim_cam
+	var rim_up := float(OS.get_environment("RIM_UP")) if OS.get_environment("RIM_UP") != "" else 0.14 # migra-v128: centro do circulo pendurava abaixo da haste na media; subir 0,14*ring_r centra sem anel solto; gate acima
+	var rim_side := float(OS.get_environment("RIM_SIDE")) if OS.get_environment("RIM_SIDE") != "" else 0.0 # migra-v128 sonda idem lateral; RIM_SIDE=0 volta
+	var rim_c: Vector3 = seal_c - axis * (rim_out + 0.003 * maxf(lip_pull, 0.0)) + cam_radial0 * ring_r * rim_cam + upv * ring_r * rim_up + side * ring_r * rim_side
 	_lip_ring.visible = rim_on
 	_lip_ring.global_transform = Transform3D(rim_basis, rim_c)
 	# Manga rim->rosto + fundo (2026-12-23): preenche o vao onde o
