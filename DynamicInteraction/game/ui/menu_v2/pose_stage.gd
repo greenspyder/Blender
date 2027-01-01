@@ -2782,8 +2782,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		add_child(_lip_sleeve)
 	_lip_sleeve.visible = OS.get_environment("SLEEVE") != "0"
 	var _slv_side := float(OS.get_environment("V110_SLV_SIDE")) if OS.get_environment("V110_SLV_SIDE") != "" else -0.12 # migra-v119: aim-10/-14+slv-0,12 haste centrada arco labial funda/media (a14 menor, a10s28 arco vazio); AIM_MEDIA_MM=-18 AIM_DEEP_MM=-22 V110_SLV_SIDE=-0.20 volta # migra-v118: aim-18/-22+slv-0,20 haste centrada no arco labial funda/media, perfil sem tubo (side12/6 arco vazio maior, aim14/22 menores); AIM_MEDIA_MM=-26 AIM_DEEP_MM=-30 V110_SLV_SIDE=-0.28 volta # migra-v117 gate acima # migra-v112 gate acima # migra-v111 gate acima # migra-v110: manga centrada na haste (offset -0,16*ring_r deslocava arco p/ esquerda vazio; side0/down/r82/cut160-190 rejeitados); V110_SLV_SIDE=0.16 V110_SLV_UP=0 volta
-	var _slv_up := float(OS.get_environment("V110_SLV_UP")) if OS.get_environment("V110_SLV_UP") != "" else -0.18 # migra-v112 gate acima # migra-v111 gate acima # migra-v110 gate acima
-	var _slv_rd := float(OS.get_environment("V110_SLV_R_DEEP")) if OS.get_environment("V110_SLV_R_DEEP") != "" else 1.0
+	var _slv_up := float(OS.get_environment("V110_SLV_UP")) if OS.get_environment("V110_SLV_UP") != "" else 0.0 # migra-v125: slvup0+rdeep0,85 circulo vazio some funda arco justo media sem tubo perfil (slv0/p12 quase nao movem, up09 menor, rdeep75 arco some); V110_SLV_UP=-0.18 V110_SLV_R_DEEP=1 volta # migra-v112 gate acima # migra-v111 gate acima # migra-v110 gate acima
+	var _slv_rd := float(OS.get_environment("V110_SLV_R_DEEP")) if OS.get_environment("V110_SLV_R_DEEP") != "" else 0.85 # migra-v125 gate acima
 	var _slv_rf := lerpf(1.0, _slv_rd, smoothstep(0.090, 0.109, float(_canal_state.get("depth", 0.0))))
 	_lip_sleeve.global_transform = Transform3D(
 		Basis(side * ring_r * _slv_rf, upv * ring_r * 0.92 * _slv_rf, axis * ring_r),
