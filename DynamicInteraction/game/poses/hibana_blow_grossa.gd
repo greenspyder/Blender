@@ -311,9 +311,22 @@ func sample(t: float) -> Dictionary:
 	_add(out, "DEF-tongue", Vector3.ZERO, Vector3(0.0, tongue_fwd, 0.0))
 	var _bp_env := OS.get_environment("V141_BREAST_PITCH")
 	var _bp := float(_bp_env) if _bp_env != "" else 0.3 # migra-v141 peitos H16 na blow: pitch +0,3 na cadeia breast levanta bicos caidos/alongados (quadro inteiro: base bicos na borda inferior, bp0,2 menor, bp0,4/0,5 mancha rosa grande e bico atras do braco, bp-0,3/-0,6 pior); V141_BREAST_PITCH=0 volta
-	if _bp != 0.0:
-		for _bb in ["DEF-breast.L", "DEF-breast.R", "breast.L.002", "breast.R.002", "breast.L.004", "breast.R.004"]:
-			_add(out, _bb, Vector3(_bp, 0.0, 0.0), Vector3.ZERO)
+	# migra-v145: pitch empilhado igual nos 3 niveis enrola o peito em cone
+	# pontudo no perfil (Lucas: "Destruiu os peitos"); distribuir por nivel.
+	var _bp1e := OS.get_environment("V145_BP1")
+	var _bp2e := OS.get_environment("V145_BP2")
+	var _bp3e := OS.get_environment("V145_BP3")
+	var _bp1 := float(_bp1e) if _bp1e != "" else 0.38 # migra-v145 vencedor: pitch so na raiz 0,38, distal 0 — bico redondo pequeno frente media/funda/retirada, peito redondo no perfil sem cone/prateleira; root0,3 menor, root0,45 parecido, rootmid (0,3/0,15/0) mancha volta; gate V145_BP1=0.3 V145_BP2=0.3 V145_BP3=0.3 volta a base c64c172
+	var _bp2 := float(_bp2e) if _bp2e != "" else 0.0
+	var _bp3 := float(_bp3e) if _bp3e != "" else 0.0
+	var _bupe := OS.get_environment("V145_BREAST_UP_MM")
+	var _bup := (float(_bupe) if _bupe != "" else 0.0) / 1000.0
+	for _bb in ["DEF-breast.L", "DEF-breast.R"]:
+		_add(out, _bb, Vector3(_bp1, 0.0, 0.0), Vector3(0.0, 0.0, _bup))
+	for _bb in ["breast.L.002", "breast.R.002"]:
+		_add(out, _bb, Vector3(_bp2, 0.0, 0.0), Vector3.ZERO)
+	for _bb in ["breast.L.004", "breast.R.004"]:
+		_add(out, _bb, Vector3(_bp3, 0.0, 0.0), Vector3.ZERO)
 	return out
 
 
