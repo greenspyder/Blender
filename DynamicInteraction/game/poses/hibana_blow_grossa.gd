@@ -316,13 +316,17 @@ func sample(t: float) -> Dictionary:
 	var _bp1e := OS.get_environment("V145_BP1")
 	var _bp2e := OS.get_environment("V145_BP2")
 	var _bp3e := OS.get_environment("V145_BP3")
-	var _bp1 := float(_bp1e) if _bp1e != "" else 0.38 # migra-v145 vencedor: pitch so na raiz 0,38, distal 0 — bico redondo pequeno frente media/funda/retirada, peito redondo no perfil sem cone/prateleira; root0,3 menor, root0,45 parecido, rootmid (0,3/0,15/0) mancha volta; gate V145_BP1=0.3 V145_BP2=0.3 V145_BP3=0.3 volta a base c64c172
+	var _bp1 := float(_bp1e) if _bp1e != "" else 0.34 # migra-v145 vencedor: pitch so na raiz 0,38, distal 0 — bico redondo pequeno frente media/funda/retirada, peito redondo no perfil sem cone/prateleira; root0,3 menor, root0,45 parecido, rootmid (0,3/0,15/0) mancha volta; gate V145_BP1=0.3 V145_BP2=0.3 V145_BP3=0.3 volta a base c64c172
 	var _bp2 := float(_bp2e) if _bp2e != "" else 0.0
 	var _bp3 := float(_bp3e) if _bp3e != "" else 0.0
 	var _bupe := OS.get_environment("V145_BREAST_UP_MM")
 	var _bup := (float(_bupe) if _bupe != "" else 0.0) / 1000.0
-	for _bb in ["DEF-breast.L", "DEF-breast.R"]:
-		_add(out, _bb, Vector3(_bp1, 0.0, 0.0), Vector3(0.0, 0.0, _bup))
+	var _byawe := OS.get_environment("V148_BREAST_YAW")
+	var _byaw := float(_byawe) if _byawe != "" else -0.28 # migra-v148 yaw p/ fora na raiz: peito projeta redondo no perfil com bico visivel, dois bicos legiveis frente media/funda/retirada sem fundir no quadril (yaw+0,35 vesgo, -0,5 bico na borda, roll prateleira/some, pole/up/wrap/hand teto ou aranha); V148_BREAST_YAW=0 V145_BP1=0.38 volta a base cc13b27
+	var _brolle := OS.get_environment("V148_BREAST_ROLL")
+	var _broll := float(_brolle) if _brolle != "" else 0.0
+	_add(out, "DEF-breast.L", Vector3(_bp1, _byaw, _broll), Vector3(0.0, 0.0, _bup))
+	_add(out, "DEF-breast.R", Vector3(_bp1, -_byaw, -_broll), Vector3(0.0, 0.0, _bup))
 	for _bb in ["breast.L.002", "breast.R.002"]:
 		_add(out, _bb, Vector3(_bp2, 0.0, 0.0), Vector3.ZERO)
 	for _bb in ["breast.L.004", "breast.R.004"]:
