@@ -103,7 +103,7 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## cabeca contra-giram o mesmo total: boca/garganta/mira ficam onde
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
-const TORSO_YAW := 0.34 # malha55 tronco mais de frente # malha54 tronco mais de frente # malha53 tronco mais de frente # malha52 tronco mais de frente # malha51 tronco mais de frente # malha50 tronco mais de frente # malha49 tronco mais de frente # malha47 tronco mais de frente # malha46 tronco mais de frente # malha41 tronco menos diagonal # loop32c tronco mais de frente
+const TORSO_YAW := 0.20 # peitos-restaurar 2027-01-01: Lucas 'Destruiu os peitos' -- yaw 0,34/vertebra (malha41-55 'tronco mais de frente', folhas cortavam o peito) torcia tronco/peitos H16 na blow: um bico some, outro coberto pelo braco, peito achatado no rosto_funda/media. 0,20: dois bicos legiveis, peitos simetricos/redondos frente+perfil, boca centrada; 0,24/0,16/0,10/0 menores na folha tronco. TORSO_YAW=0.34 volta
 const GROSSA_CAMERA_EYE := Vector3(-0.28, 1.16, -1.14) # lado alto: perna dele sai da diagonal, ela cabeca/peitos/cintura (ref 5e, variantes lidas)
 const GROSSA_CAMERA_LOOK := Vector3(0.36, 0.96, -0.45)
 
