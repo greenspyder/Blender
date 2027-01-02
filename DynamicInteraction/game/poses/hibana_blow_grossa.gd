@@ -309,6 +309,11 @@ func sample(t: float) -> Dictionary:
 	shallow = shallow * shallow * (3.0 - 2.0 * shallow) # continuo, sem salto
 	var tongue_fwd := TONGUE_FWD_MM * shallow / 1000.0
 	_add(out, "DEF-tongue", Vector3.ZERO, Vector3(0.0, tongue_fwd, 0.0))
+	var _bp_env := OS.get_environment("V141_BREAST_PITCH")
+	var _bp := float(_bp_env) if _bp_env != "" else 0.3 # migra-v141 peitos H16 na blow: pitch +0,3 na cadeia breast levanta bicos caidos/alongados (quadro inteiro: base bicos na borda inferior, bp0,2 menor, bp0,4/0,5 mancha rosa grande e bico atras do braco, bp-0,3/-0,6 pior); V141_BREAST_PITCH=0 volta
+	if _bp != 0.0:
+		for _bb in ["DEF-breast.L", "DEF-breast.R", "breast.L.002", "breast.R.002", "breast.L.004", "breast.R.004"]:
+			_add(out, _bb, Vector3(_bp, 0.0, 0.0), Vector3.ZERO)
 	return out
 
 
