@@ -204,7 +204,7 @@ func _seat_blow_grip_hands() -> void:
 		if sh_w == Vector3.ZERO or wr_w == Vector3.ZERO:
 			continue
 		var sx := 1.0 if sh_w.x >= grip_c.x else -1.0
-		var below_mm := float(OS.get_environment("BLOW_GRIP_BELOW_MM")) if OS.get_environment("BLOW_GRIP_BELOW_MM") != "" else 45.0 # migra-v152 punho junto ao toco; gate acima # migra-v151 punho mais sob a haste com curl fechado; gate acima # migra-v150 punho sob a haste mais baixo, circulo exposto; gate acima # migra-v147 punho mais sob a haste: circulo labial inteiro exposto media/funda, maos segurando embaixo sem cobrir a boca, dois bicos H16 legiveis quadro inteiro frente/perfil (below48 menor, below70 maos soltas/dedos finos, out80/dist130/roll/add/curl195 piores ou menores, bp/up peito sem ganho); BLOW_GRIP_BELOW_MM=40 volta a base 3d1708f # migra-v142 punho sob a haste maos na base sem prece no peito; BLOW_GRIP_BELOW_MM=22 volta # migra-v45 haste 70%: punho sob raio menor (BLOW_GRIP_BELOW_MM=30 volta)
+		var below_mm := float(OS.get_environment("BLOW_GRIP_BELOW_MM")) if OS.get_environment("BLOW_GRIP_BELOW_MM") != "" else 55.0 # migra-v153 punho mais sob a haste + twist: placas/prece somem, circulo exposto, peitos H16 legiveis frente/perfil; gate V153_HAND_TWIST=0 BLOW_GRIP_BELOW_MM=45 volta a base f6d0c77 # migra-v152 punho junto ao toco; gate acima # migra-v151 punho mais sob a haste com curl fechado; gate acima # migra-v150 punho sob a haste mais baixo, circulo exposto; gate acima # migra-v147 punho mais sob a haste: circulo labial inteiro exposto media/funda, maos segurando embaixo sem cobrir a boca, dois bicos H16 legiveis quadro inteiro frente/perfil (below48 menor, below70 maos soltas/dedos finos, out80/dist130/roll/add/curl195 piores ou menores, bp/up peito sem ganho); BLOW_GRIP_BELOW_MM=40 volta a base 3d1708f # migra-v142 punho sob a haste maos na base sem prece no peito; BLOW_GRIP_BELOW_MM=22 volta # migra-v45 haste 70%: punho sob raio menor (BLOW_GRIP_BELOW_MM=30 volta)
 		var out_mm := float(OS.get_environment("BLOW_GRIP_OUT_MM")) if OS.get_environment("BLOW_GRIP_OUT_MM") != "" else 55.0 # migra-v152; gate acima # migra-v144 antebracos diagonais fora dos peitos H16 quadro inteiro, dois bicos legiveis media/funda/retirada; BLOW_GRIP_POLE_X=-0.6 BLOW_GRIP_OUT_MM=56 volta # migra-v143; BLOW_GRIP_OUT_MM=48 volta # migra-v142; BLOW_GRIP_OUT_MM=36 volta # migra-v45 (BLOW_GRIP_OUT_MM=42 volta)
 		var fwd_mm := float(OS.get_environment("BLOW_GRIP_FWD_MM")) if OS.get_environment("BLOW_GRIP_FWD_MM") != "" else 0.0 # migra-v142; BLOW_GRIP_FWD_MM=34 volta
 		# migra-v150: offset do punho em X do mundo cruzava os antebracos
@@ -249,6 +249,17 @@ func _seat_blow_grip_hands() -> void:
 			var ridx := _skeleton.find_bone("DEF-hand." + side)
 			if ridx >= 0:
 				_skeleton.set_bone_pose_rotation(ridx, _skeleton.get_bone_pose_rotation(ridx) * Quaternion(Vector3.UP, roll * (1.0 if side == "L" else -1.0)))
+				_skeleton.force_update_all_bone_transforms()
+		# migra-v153: twist da mao em torno do eixo da haste (mecanismo,
+		# nao roll local): placa/prece flanqueando a boca era a palma
+		# vertical; girar no eixo do contato deita a palma sobre a haste.
+		var twist := float(OS.get_environment("V153_HAND_TWIST")) if OS.get_environment("V153_HAND_TWIST") != "" else -0.5 # migra-v153 twist-0,5+below55: palma deita sobre a haste, maos-placa/prece flanqueando a boca somem quadro inteiro media/funda/retirada, circulo labial exposto zoom, dois bicos H16 legiveis frente e monte perfil, perfil placa menor (twist+0,5/+1,0 placas sobem cobrindo boca, -0,35/-0,7/-1,0 menores, curl1,8 gravata-borboleta, hand0,8 V grande, cup2035 cobre boca, male R baixo fragmento maior); gate acima
+		if twist != 0.0:
+			var tidx := _skeleton.find_bone("DEF-hand." + side)
+			if tidx >= 0:
+				var tg: Transform3D = _skeleton.get_bone_global_pose(tidx)
+				var tax: Vector3 = (tg.basis.inverse() * (_skeleton.global_transform.basis.inverse() * axis)).normalized()
+				_skeleton.set_bone_pose_rotation(tidx, _skeleton.get_bone_pose_rotation(tidx) * Quaternion(tax, twist * (1.0 if side == "L" else -1.0)))
 				_skeleton.force_update_all_bone_transforms()
 		var adduct := {"f_index": 0.35, "f_middle": 0.11, "f_ring": -0.11, "f_pinky": -0.35}
 		var adduct_dose := float(OS.get_environment("BLOW_GRIP_ADDUCT")) if OS.get_environment("BLOW_GRIP_ADDUCT") != "" else 0.6 # migra-v47: dedos agrupados somem as linhas rosas sobre o peito na media/funda (BLOW_GRIP_ADDUCT=0 volta)
