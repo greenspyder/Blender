@@ -47,7 +47,7 @@ func _seat_blow_hands() -> void:
 				pole = Vector3(0.8, -1.0, 0.3)
 				aim_at = head_g.origin + Vector3(float(OS.get_environment("MALE_L_AIM_DX")) if OS.get_environment("MALE_L_AIM_DX") != "" else 0.05, float(OS.get_environment("MALE_L_AIM_DY")) if OS.get_environment("MALE_L_AIM_DY") != "" else 0.10, float(OS.get_environment("MALE_L_AIM_DZ")) if OS.get_environment("MALE_L_AIM_DZ") != "" else 0.02)
 			else:
-				var ro := Vector3(float(OS.get_environment("MALE_R_DX")) if OS.get_environment("MALE_R_DX") != "" else 0.12, float(OS.get_environment("MALE_R_DY")) if OS.get_environment("MALE_R_DY") != "" else -0.40, float(OS.get_environment("MALE_R_DZ")) if OS.get_environment("MALE_R_DZ") != "" else 0.18)
+				var ro := Vector3(float(OS.get_environment("MALE_R_DX")) if OS.get_environment("MALE_R_DX") != "" else -0.12, float(OS.get_environment("MALE_R_DY")) if OS.get_environment("MALE_R_DY") != "" else -0.45, float(OS.get_environment("MALE_R_DZ")) if OS.get_environment("MALE_R_DZ") != "" else -0.25) # migra-v155 mao R dele atras/abaixo do corpo: fragmento marrom pendurado some do perfil media/funda/retirada e da borda esquerda de frente, peitos H16 legiveis frente/perfil quadro inteiro (DY-0,55 fragmento maior de frente, DX0,3 fragmento volta, grip dose wdx/curl/hand placas/linhas piores); gate MALE_R_DX=0.12 MALE_R_DY=-0.40 MALE_R_DZ=0.18 volta a base 7c2a154
 				target = sh_w + ro
 				pole = Vector3(-0.4, -0.2, 1.0)
 				aim_at = target + Vector3(0.0, -0.15, 0.0)
