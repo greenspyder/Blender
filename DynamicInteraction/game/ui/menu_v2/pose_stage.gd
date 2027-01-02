@@ -192,9 +192,9 @@ func _seat_blow_grip_hands() -> void:
 	if side_v.length() < 0.2:
 		side_v = axis.cross(Vector3.RIGHT)
 	var upv: Vector3 = side_v.normalized().cross(axis).normalized()
-	var curl_dose := float(OS.get_environment("BLOW_GRIP_CURL")) if OS.get_environment("BLOW_GRIP_CURL") != "" else 1.8 # migra-v146 curl forte enrola dedos na haste, bigode fino some zoom media/funda; BLOW_GRIP_CURL=1.25 BLOW_GRIP_FINGER_XZ=0.95 volta
+	var curl_dose := float(OS.get_environment("BLOW_GRIP_CURL")) if OS.get_environment("BLOW_GRIP_CURL") != "" else 2.2 # migra-v150 dedo curto/grosso enrolando, linhas finas menores zoom; gate acima # migra-v146 curl forte enrola dedos na haste, bigode fino some zoom media/funda; BLOW_GRIP_CURL=1.25 BLOW_GRIP_FINGER_XZ=0.95 volta
 	for side in sides:
-		var dist_mm := float(OS.get_environment("BLOW_GRIP_DIST_" + side)) if OS.get_environment("BLOW_GRIP_DIST_" + side) != "" else (90.0 if side == "R" else 115.0) # migra-v143 maos mais baixas na haste fora do circulo, dois bicos H16 legiveis quadro inteiro; BLOW_GRIP_DIST_L=95 BLOW_GRIP_DIST_R=70 BLOW_GRIP_OUT_MM=48 volta # migra-v111: maos junto a boca legiveis perfil/rosto sem invadir peito (dist45/25+hand0,65 mao no peito, cut150 rabo-de-peixe, aim2832 menor); BLOW_GRIP_DIST_L=70 BLOW_GRIP_DIST_R=45 BLOW_GRIP_HAND_SCALE=0.5 V64_R=0.88 V64_LEN=0.30 V110_SLV_SIDE=-0.08 V110_SLV_UP=-0.07 volta # migra-v51: maos sobem pra junto da boca (HyperDeep) e as linhas de dedo somem do peito na media/funda; BLOW_GRIP_DIST_L=100 BLOW_GRIP_DIST_R=70 volta
+		var dist_mm := float(OS.get_environment("BLOW_GRIP_DIST_" + side)) if OS.get_environment("BLOW_GRIP_DIST_" + side) != "" else (120.0 if side == "R" else 150.0) # migra-v150 grip mais baixo na haste: circulo inteiro exposto, maos abaixo do queixo, dois bicos H16 legiveis quadro inteiro frente/perfil (dist165 maos soltas/aranha perfil, dist140 menor); gate V150_GRIP_SIDE=0 BLOW_GRIP_DIST_L=115 BLOW_GRIP_DIST_R=90 BLOW_GRIP_BELOW_MM=55 BLOW_GRIP_FINGER_SCALE=0.4 BLOW_GRIP_FINGER_XZ=1.15 BLOW_GRIP_CURL=1.8 BLOW_GRIP_HAND_SCALE=0.7 volta a base 71ba057 # migra-v143 maos mais baixas na haste fora do circulo, dois bicos H16 legiveis quadro inteiro; BLOW_GRIP_DIST_L=95 BLOW_GRIP_DIST_R=70 BLOW_GRIP_OUT_MM=48 volta # migra-v111: maos junto a boca legiveis perfil/rosto sem invadir peito (dist45/25+hand0,65 mao no peito, cut150 rabo-de-peixe, aim2832 menor); BLOW_GRIP_DIST_L=70 BLOW_GRIP_DIST_R=45 BLOW_GRIP_HAND_SCALE=0.5 V64_R=0.88 V64_LEN=0.30 V110_SLV_SIDE=-0.08 V110_SLV_UP=-0.07 volta # migra-v51: maos sobem pra junto da boca (HyperDeep) e as linhas de dedo somem do peito na media/funda; BLOW_GRIP_DIST_L=100 BLOW_GRIP_DIST_R=70 volta
 		var follow := float(OS.get_environment("BLOW_GRIP_FOLLOW")) if OS.get_environment("BLOW_GRIP_FOLLOW") != "" else 0.15
 		dist_mm += clampf(0.110 - float(_canal_state.get("depth", 0.110)), 0.0, 0.090) * 1000.0 * follow
 		var grip_c := seal_c - axis * (dist_mm / 1000.0)
@@ -204,10 +204,18 @@ func _seat_blow_grip_hands() -> void:
 		if sh_w == Vector3.ZERO or wr_w == Vector3.ZERO:
 			continue
 		var sx := 1.0 if sh_w.x >= grip_c.x else -1.0
-		var below_mm := float(OS.get_environment("BLOW_GRIP_BELOW_MM")) if OS.get_environment("BLOW_GRIP_BELOW_MM") != "" else 55.0 # migra-v147 punho mais sob a haste: circulo labial inteiro exposto media/funda, maos segurando embaixo sem cobrir a boca, dois bicos H16 legiveis quadro inteiro frente/perfil (below48 menor, below70 maos soltas/dedos finos, out80/dist130/roll/add/curl195 piores ou menores, bp/up peito sem ganho); BLOW_GRIP_BELOW_MM=40 volta a base 3d1708f # migra-v142 punho sob a haste maos na base sem prece no peito; BLOW_GRIP_BELOW_MM=22 volta # migra-v45 haste 70%: punho sob raio menor (BLOW_GRIP_BELOW_MM=30 volta)
+		var below_mm := float(OS.get_environment("BLOW_GRIP_BELOW_MM")) if OS.get_environment("BLOW_GRIP_BELOW_MM") != "" else 70.0 # migra-v150 punho sob a haste mais baixo, circulo exposto; gate acima # migra-v147 punho mais sob a haste: circulo labial inteiro exposto media/funda, maos segurando embaixo sem cobrir a boca, dois bicos H16 legiveis quadro inteiro frente/perfil (below48 menor, below70 maos soltas/dedos finos, out80/dist130/roll/add/curl195 piores ou menores, bp/up peito sem ganho); BLOW_GRIP_BELOW_MM=40 volta a base 3d1708f # migra-v142 punho sob a haste maos na base sem prece no peito; BLOW_GRIP_BELOW_MM=22 volta # migra-v45 haste 70%: punho sob raio menor (BLOW_GRIP_BELOW_MM=30 volta)
 		var out_mm := float(OS.get_environment("BLOW_GRIP_OUT_MM")) if OS.get_environment("BLOW_GRIP_OUT_MM") != "" else 64.0 # migra-v144 antebracos diagonais fora dos peitos H16 quadro inteiro, dois bicos legiveis media/funda/retirada; BLOW_GRIP_POLE_X=-0.6 BLOW_GRIP_OUT_MM=56 volta # migra-v143; BLOW_GRIP_OUT_MM=48 volta # migra-v142; BLOW_GRIP_OUT_MM=36 volta # migra-v45 (BLOW_GRIP_OUT_MM=42 volta)
 		var fwd_mm := float(OS.get_environment("BLOW_GRIP_FWD_MM")) if OS.get_environment("BLOW_GRIP_FWD_MM") != "" else 0.0 # migra-v142; BLOW_GRIP_FWD_MM=34 volta
-		var target := grip_c - upv * (below_mm / 1000.0) + Vector3(sx * out_mm / 1000.0, 0.0, 0.0) - axis * (fwd_mm / 1000.0)
+		# migra-v150: offset do punho em X do mundo cruzava os antebracos
+		# sobre o peito interno (pole invertido revelava o X); lateral da
+		# haste (side_v) e o lado do ombro nesse eixo descruzam.
+		# V150_GRIP_SIDE=0 volta a base 71ba057.
+		var side_n := side_v.normalized()
+		var sside := 1.0 if (sh_w - grip_c).dot(side_n) >= 0.0 else -1.0
+		var use_side := OS.get_environment("V150_GRIP_SIDE") != "0"
+		var out_vec := side_n * (sside * out_mm / 1000.0) if use_side else Vector3(sx * out_mm / 1000.0, 0.0, 0.0)
+		var target := grip_c - upv * (below_mm / 1000.0) + out_vec - axis * (fwd_mm / 1000.0)
 		target = wr_w.lerp(target, clampf(dose, 0.0, 1.0))
 		var len_a := sh_w.distance_to(el_w)
 		var len_b := el_w.distance_to(wr_w)
@@ -219,7 +227,8 @@ func _seat_blow_grip_hands() -> void:
 		var pole_x_env := OS.get_environment("BLOW_GRIP_POLE_X_" + side)
 		if pole_x_env == "":
 			pole_x_env = OS.get_environment("BLOW_GRIP_POLE_X")
-		var pole := Vector3(sx * (float(pole_x_env) if pole_x_env != "" else -1.3), -1.0, -0.25) # migra-v144 cotovelos pra fora, antebraco diagonal sem cobrir peito interno (pole-0,3/-0,45 bico some, fwd24/44 mao solta, dist125/below28/bp35 menores); BLOW_GRIP_POLE_X=-0.6 volta # migra-v49: cotovelo L pra fora some o bloco palido do antebraco com tracos pretos na media/funda (BLOW_GRIP_POLE_X_L=1.1 volta)
+		var pole_val := float(pole_x_env) if pole_x_env != "" else -1.3
+		var pole := (side_n * (sside * pole_val) + Vector3(0.0, -1.0, -0.25)) if use_side else Vector3(sx * pole_val, -1.0, -0.25) # migra-v144 cotovelos pra fora, antebraco diagonal sem cobrir peito interno (pole-0,3/-0,45 bico some, fwd24/44 mao solta, dist125/below28/bp35 menores); BLOW_GRIP_POLE_X=-0.6 volta # migra-v49: cotovelo L pra fora some o bloco palido do antebraco com tracos pretos na media/funda (BLOW_GRIP_POLE_X_L=1.1 volta)
 		var pole_off := (pole - axis_w * pole.dot(axis_w)).normalized()
 		var elbow_pos := sh_w + axis_w * proj + pole_off * height
 		var aim_max := float(OS.get_environment("BLOW_GRIP_AIM_MAX")) if OS.get_environment("BLOW_GRIP_AIM_MAX") != "" else 3.0 # migra-v142 teto 1,4 deixava punho 140-200mm do alvo (prece no peito); BLOW_GRIP_AIM_MAX=1.4 volta
@@ -231,7 +240,7 @@ func _seat_blow_grip_hands() -> void:
 		# curl absoluto (base * curl, sem acumular) fecha em volta.
 		var wrap_dx := float(OS.get_environment("BLOW_GRIP_WRAP_DX_MM")) if OS.get_environment("BLOW_GRIP_WRAP_DX_MM") != "" else -55.0 # migra-v142; BLOW_GRIP_WRAP_DX_MM=-48 volta # migra-v45 (BLOW_GRIP_WRAP_DX_MM=-60 volta)
 		var wrap_dy := float(OS.get_environment("BLOW_GRIP_WRAP_DY_MM")) if OS.get_environment("BLOW_GRIP_WRAP_DY_MM") != "" else 35.0 # migra-v142; BLOW_GRIP_WRAP_DY_MM=28 volta # migra-v45 (BLOW_GRIP_WRAP_DY_MM=38 volta)
-		var wrap := grip_c + upv * (wrap_dy / 1000.0) - axis * 0.010 + Vector3(sx * wrap_dx / 1000.0, 0.0, 0.0)
+		var wrap := grip_c + upv * (wrap_dy / 1000.0) - axis * 0.010 + (side_n * (sside * wrap_dx / 1000.0) if use_side else Vector3(sx * wrap_dx / 1000.0, 0.0, 0.0))
 		_aim_bone_once(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.973, float(OS.get_environment("BLOW_GRIP_WRAP_MAX")) if OS.get_environment("BLOW_GRIP_WRAP_MAX") != "" else 2.0) # migra-v142; BLOW_GRIP_WRAP_MAX=1.05 volta
 		_skeleton.force_update_all_bone_transforms()
 		var curl := {"01": 0.85, "02": 1.05, "03": 0.85}
@@ -252,13 +261,13 @@ func _seat_blow_grip_hands() -> void:
 					var seg_gain := 1.0 if seg == "01" else (0.5 if seg == "02" else 0.25)
 					var side_sign := 1.0 if side == "L" else -1.0
 					_skeleton.set_bone_pose_rotation(idx, base_rot * Quaternion(Vector3.RIGHT, float(curl[seg]) * curl_dose * (float(OS.get_environment("BLOW_GRIP_CURL_SIGN")) if OS.get_environment("BLOW_GRIP_CURL_SIGN") != "" else -1.0) * clampf(dose, 0.0, 1.0)) * Quaternion(Vector3.BACK, float(adduct[finger]) * adduct_dose * seg_gain * side_sign))
-		var fscale := float(OS.get_environment("BLOW_GRIP_FINGER_SCALE")) if OS.get_environment("BLOW_GRIP_FINGER_SCALE") != "" else 0.4 # migra-v142 dedo legivel enrolando a haste; BLOW_GRIP_FINGER_SCALE=0.18 volta # migra-v49: dedo mais curto some as linhas rosas do peito com o pole L novo (0.3 volta); migra-v48: dedo mais curto some a linha rosa longa na retirada (0.4 volta); migra-v43: dedo curto nao vira aranha na retirada segurando (0.65 aranha, folha v43); migra-v41: 0.8 deixava dedo diagonal sobre o peito; 0.65 enrola curto, gate =0.8
+		var fscale := float(OS.get_environment("BLOW_GRIP_FINGER_SCALE")) if OS.get_environment("BLOW_GRIP_FINGER_SCALE") != "" else 0.28 # migra-v150; gate acima # migra-v142 dedo legivel enrolando a haste; BLOW_GRIP_FINGER_SCALE=0.18 volta # migra-v49: dedo mais curto some as linhas rosas do peito com o pole L novo (0.3 volta); migra-v48: dedo mais curto some a linha rosa longa na retirada (0.4 volta); migra-v43: dedo curto nao vira aranha na retirada segurando (0.65 aranha, folha v43); migra-v41: 0.8 deixava dedo diagonal sobre o peito; 0.65 enrola curto, gate =0.8
 		# migra-v42: escala uniforme afinava o dedo junto (palito rosa sobre a
 		# haste). Comprimento (Y do osso) segue fscale; grossura (XZ) 0.95:
 		# dedos grossos enrolam atras da haste, pontas espiando do outro
 		# lado; 1.1/1.3 vira luva, curl 1.5 volta o palito. Gate XZ=0.65
 		# (= fscale) reproduz a v41/ab45b13.
-		var fxz := float(OS.get_environment("BLOW_GRIP_FINGER_XZ")) if OS.get_environment("BLOW_GRIP_FINGER_XZ") != "" else 1.15 # migra-v146 dedo grosso agrupado enrolando (XZ1,3 luva, adduct1,1/hand0,82 linhas voltam); BLOW_GRIP_FINGER_XZ=0.95 volta # migra-v48: XZ 1.1 engrossava as linhas do peito na media/funda, rejeitado na folha
+		var fxz := float(OS.get_environment("BLOW_GRIP_FINGER_XZ")) if OS.get_environment("BLOW_GRIP_FINGER_XZ") != "" else 1.35 # migra-v150; gate acima # migra-v146 dedo grosso agrupado enrolando (XZ1,3 luva, adduct1,1/hand0,82 linhas voltam); BLOW_GRIP_FINGER_XZ=0.95 volta # migra-v48: XZ 1.1 engrossava as linhas do peito na media/funda, rejeitado na folha
 		if fscale != 1.0 or fxz != 1.0:
 			for finger2 in ["f_index", "f_middle", "f_ring", "f_pinky", "thumb"]:
 				var fidx := _skeleton.find_bone("DEF-%s.01.%s" % [finger2, side])
@@ -271,13 +280,13 @@ func _seat_blow_grip_hands() -> void:
 			if idx2 >= 0:
 				var base_rot2: Quaternion = _base_of(bn2)["rot"]
 				_skeleton.set_bone_pose_rotation(idx2, base_rot2 * Quaternion(Vector3.RIGHT, 0.45 * curl_dose * clampf(dose, 0.0, 1.0)))
-		var hand_scale := float(OS.get_environment("BLOW_GRIP_HAND_SCALE")) if OS.get_environment("BLOW_GRIP_HAND_SCALE") != "" else 0.7 # migra-v142 mao legivel segurando a base; BLOW_GRIP_HAND_SCALE=0.42 volta # migra-v114: hand0,42 linhas de dedo fora do peito funda/media/retirada rosto (up3 afina, slv28/sec82/gripfar/slv66 sem ganho, hand46 rastro); BLOW_GRIP_HAND_SCALE=0.60 volta # migra-v111 gate acima # migra-v52: mao menor some as linhas de dedo da mao L sobre o peito na retirada/media, perfil segue segurando sob a haste (0.72 volta, 0.6 ainda deixava linhas)
+		var hand_scale := float(OS.get_environment("BLOW_GRIP_HAND_SCALE")) if OS.get_environment("BLOW_GRIP_HAND_SCALE") != "" else 0.62 # migra-v150 mao-placa menor; gate acima # migra-v142 mao legivel segurando a base; BLOW_GRIP_HAND_SCALE=0.42 volta # migra-v114: hand0,42 linhas de dedo fora do peito funda/media/retirada rosto (up3 afina, slv28/sec82/gripfar/slv66 sem ganho, hand46 rastro); BLOW_GRIP_HAND_SCALE=0.60 volta # migra-v111 gate acima # migra-v52: mao menor some as linhas de dedo da mao L sobre o peito na retirada/media, perfil segue segurando sob a haste (0.72 volta, 0.6 ainda deixava linhas)
 		var hidx := _skeleton.find_bone("DEF-hand." + side)
 		if hidx >= 0:
 			var base_scale: Vector3 = _base_of("DEF-hand." + side).get("scale", Vector3.ONE)
 			_skeleton.set_bone_pose_scale(hidx, base_scale * lerpf(1.0, hand_scale, clampf(dose, 0.0, 1.0)))
 		if has_meta("seal_log"):
-			print("[grip] ", side, " grip_c=", grip_c, " punho=", _bone_world(_skeleton, "DEF-hand." + side), " alvo=", target)
+			print("[grip] ", side, " grip_c=", grip_c, " punho=", _bone_world(_skeleton, "DEF-hand." + side), " alvo=", target, " ombro=", sh_w, " cotovelo=", _bone_world(_skeleton, "DEF-forearm." + side), " sside=", sside, " side_n=", side_n, " axis=", axis)
 	_skeleton.force_update_all_bone_transforms()
 
 func _arm_rot_save(side: String) -> Dictionary:
