@@ -223,8 +223,10 @@ func sample(t: float) -> Dictionary:
 	_add(out, "DEF-spine.004", Vector3(EXTRA_PITCH_NECK * _ps, 0.0, 0.0), Vector3(0.0, 0.01, 0.025))
 	_add(out, "DEF-spine.005", Vector3(EXTRA_PITCH_NECK * 0.5 * _ps, 0.0, 0.0), Vector3.ZERO)
 	_add(out, "DEF-spine.006", Vector3(EXTRA_PITCH_HEAD * _ps, 0.0, 0.0), Vector3(0.0, 0.005, 0.015))
+	var _str_env := OS.get_environment("V149_STRAIGHTEN")
+	var _straighten := float(_str_env) if _str_env != "" else -0.18 # migra-v149 tronco menos endireitado: cintura aparece quadro inteiro, peitos H16 redondos/altos dois bicos legiveis frente media/funda/retirada e monte no perfil, circulo labial intacto (str-0,32 destroi rosto/maos, str-0,12/-0,16 boca vazia/maos-placa, pole Y/Z e thigh spread quase nao movem); V149_STRAIGHTEN=-0.22 volta a base c36dd39
 	for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
-		_add(out, spine_bone, Vector3(STRAIGHTEN_PITCH, TORSO_YAW, 0.0), Vector3.ZERO)
+		_add(out, spine_bone, Vector3(_straighten, TORSO_YAW, 0.0), Vector3.ZERO)
 	# Contra-giro do pescoco/cabeca: mantem rosto/boca no eixo dele.
 	_add(out, "DEF-spine.004", Vector3(0.0, -TORSO_YAW, 0.0), Vector3.ZERO)
 	_add(out, "DEF-spine.005", Vector3(0.0, -TORSO_YAW, 0.0), Vector3.ZERO)
@@ -233,7 +235,7 @@ func sample(t: float) -> Dictionary:
 	# DEF): alinhar ORG-spine.001/.002/.003 ao mesmo giro da cadeia DEF
 	# evita torcao/pico no ombro/axila e mantem os peitos de frente.
 	for org_sb in ["ORG-spine.001", "ORG-spine.002", "ORG-spine.003"]:
-		_add(out, org_sb, Vector3(STRAIGHTEN_PITCH, TORSO_YAW, 0.0), Vector3.ZERO)
+		_add(out, org_sb, Vector3(_straighten, TORSO_YAW, 0.0), Vector3.ZERO)
 	_add(out, "DEF-spine", Vector3.ZERO, Vector3(0.0, 0.04, -BODY_LOWER_M))
 	# Boca para a grossura: labios e queixo acompanham a abertura.
 	for bone in LIP_BOT_BONES:
