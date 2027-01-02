@@ -204,7 +204,7 @@ func _seat_blow_grip_hands() -> void:
 		if sh_w == Vector3.ZERO or wr_w == Vector3.ZERO:
 			continue
 		var sx := 1.0 if sh_w.x >= grip_c.x else -1.0
-		var below_mm := float(OS.get_environment("BLOW_GRIP_BELOW_MM")) if OS.get_environment("BLOW_GRIP_BELOW_MM") != "" else 40.0 # migra-v142 punho sob a haste maos na base sem prece no peito; BLOW_GRIP_BELOW_MM=22 volta # migra-v45 haste 70%: punho sob raio menor (BLOW_GRIP_BELOW_MM=30 volta)
+		var below_mm := float(OS.get_environment("BLOW_GRIP_BELOW_MM")) if OS.get_environment("BLOW_GRIP_BELOW_MM") != "" else 55.0 # migra-v147 punho mais sob a haste: circulo labial inteiro exposto media/funda, maos segurando embaixo sem cobrir a boca, dois bicos H16 legiveis quadro inteiro frente/perfil (below48 menor, below70 maos soltas/dedos finos, out80/dist130/roll/add/curl195 piores ou menores, bp/up peito sem ganho); BLOW_GRIP_BELOW_MM=40 volta a base 3d1708f # migra-v142 punho sob a haste maos na base sem prece no peito; BLOW_GRIP_BELOW_MM=22 volta # migra-v45 haste 70%: punho sob raio menor (BLOW_GRIP_BELOW_MM=30 volta)
 		var out_mm := float(OS.get_environment("BLOW_GRIP_OUT_MM")) if OS.get_environment("BLOW_GRIP_OUT_MM") != "" else 64.0 # migra-v144 antebracos diagonais fora dos peitos H16 quadro inteiro, dois bicos legiveis media/funda/retirada; BLOW_GRIP_POLE_X=-0.6 BLOW_GRIP_OUT_MM=56 volta # migra-v143; BLOW_GRIP_OUT_MM=48 volta # migra-v142; BLOW_GRIP_OUT_MM=36 volta # migra-v45 (BLOW_GRIP_OUT_MM=42 volta)
 		var fwd_mm := float(OS.get_environment("BLOW_GRIP_FWD_MM")) if OS.get_environment("BLOW_GRIP_FWD_MM") != "" else 0.0 # migra-v142; BLOW_GRIP_FWD_MM=34 volta
 		var target := grip_c - upv * (below_mm / 1000.0) + Vector3(sx * out_mm / 1000.0, 0.0, 0.0) - axis * (fwd_mm / 1000.0)
