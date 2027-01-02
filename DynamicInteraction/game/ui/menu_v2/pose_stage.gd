@@ -205,7 +205,7 @@ func _seat_blow_grip_hands() -> void:
 			continue
 		var sx := 1.0 if sh_w.x >= grip_c.x else -1.0
 		var below_mm := float(OS.get_environment("BLOW_GRIP_BELOW_MM")) if OS.get_environment("BLOW_GRIP_BELOW_MM") != "" else 40.0 # migra-v142 punho sob a haste maos na base sem prece no peito; BLOW_GRIP_BELOW_MM=22 volta # migra-v45 haste 70%: punho sob raio menor (BLOW_GRIP_BELOW_MM=30 volta)
-		var out_mm := float(OS.get_environment("BLOW_GRIP_OUT_MM")) if OS.get_environment("BLOW_GRIP_OUT_MM") != "" else 56.0 # migra-v143; BLOW_GRIP_OUT_MM=48 volta # migra-v142; BLOW_GRIP_OUT_MM=36 volta # migra-v45 (BLOW_GRIP_OUT_MM=42 volta)
+		var out_mm := float(OS.get_environment("BLOW_GRIP_OUT_MM")) if OS.get_environment("BLOW_GRIP_OUT_MM") != "" else 64.0 # migra-v144 antebracos diagonais fora dos peitos H16 quadro inteiro, dois bicos legiveis media/funda/retirada; BLOW_GRIP_POLE_X=-0.6 BLOW_GRIP_OUT_MM=56 volta # migra-v143; BLOW_GRIP_OUT_MM=48 volta # migra-v142; BLOW_GRIP_OUT_MM=36 volta # migra-v45 (BLOW_GRIP_OUT_MM=42 volta)
 		var fwd_mm := float(OS.get_environment("BLOW_GRIP_FWD_MM")) if OS.get_environment("BLOW_GRIP_FWD_MM") != "" else 0.0 # migra-v142; BLOW_GRIP_FWD_MM=34 volta
 		var target := grip_c - upv * (below_mm / 1000.0) + Vector3(sx * out_mm / 1000.0, 0.0, 0.0) - axis * (fwd_mm / 1000.0)
 		target = wr_w.lerp(target, clampf(dose, 0.0, 1.0))
@@ -219,7 +219,7 @@ func _seat_blow_grip_hands() -> void:
 		var pole_x_env := OS.get_environment("BLOW_GRIP_POLE_X_" + side)
 		if pole_x_env == "":
 			pole_x_env = OS.get_environment("BLOW_GRIP_POLE_X")
-		var pole := Vector3(sx * (float(pole_x_env) if pole_x_env != "" else -0.6), -1.0, -0.25) # migra-v49: cotovelo L pra fora some o bloco palido do antebraco com tracos pretos na media/funda (BLOW_GRIP_POLE_X_L=1.1 volta)
+		var pole := Vector3(sx * (float(pole_x_env) if pole_x_env != "" else -1.3), -1.0, -0.25) # migra-v144 cotovelos pra fora, antebraco diagonal sem cobrir peito interno (pole-0,3/-0,45 bico some, fwd24/44 mao solta, dist125/below28/bp35 menores); BLOW_GRIP_POLE_X=-0.6 volta # migra-v49: cotovelo L pra fora some o bloco palido do antebraco com tracos pretos na media/funda (BLOW_GRIP_POLE_X_L=1.1 volta)
 		var pole_off := (pole - axis_w * pole.dot(axis_w)).normalized()
 		var elbow_pos := sh_w + axis_w * proj + pole_off * height
 		var aim_max := float(OS.get_environment("BLOW_GRIP_AIM_MAX")) if OS.get_environment("BLOW_GRIP_AIM_MAX") != "" else 3.0 # migra-v142 teto 1,4 deixava punho 140-200mm do alvo (prece no peito); BLOW_GRIP_AIM_MAX=1.4 volta
