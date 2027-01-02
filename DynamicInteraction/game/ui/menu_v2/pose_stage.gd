@@ -192,7 +192,7 @@ func _seat_blow_grip_hands() -> void:
 	if side_v.length() < 0.2:
 		side_v = axis.cross(Vector3.RIGHT)
 	var upv: Vector3 = side_v.normalized().cross(axis).normalized()
-	var curl_dose := float(OS.get_environment("BLOW_GRIP_CURL")) if OS.get_environment("BLOW_GRIP_CURL") != "" else 1.25
+	var curl_dose := float(OS.get_environment("BLOW_GRIP_CURL")) if OS.get_environment("BLOW_GRIP_CURL") != "" else 1.8 # migra-v146 curl forte enrola dedos na haste, bigode fino some zoom media/funda; BLOW_GRIP_CURL=1.25 BLOW_GRIP_FINGER_XZ=0.95 volta
 	for side in sides:
 		var dist_mm := float(OS.get_environment("BLOW_GRIP_DIST_" + side)) if OS.get_environment("BLOW_GRIP_DIST_" + side) != "" else (90.0 if side == "R" else 115.0) # migra-v143 maos mais baixas na haste fora do circulo, dois bicos H16 legiveis quadro inteiro; BLOW_GRIP_DIST_L=95 BLOW_GRIP_DIST_R=70 BLOW_GRIP_OUT_MM=48 volta # migra-v111: maos junto a boca legiveis perfil/rosto sem invadir peito (dist45/25+hand0,65 mao no peito, cut150 rabo-de-peixe, aim2832 menor); BLOW_GRIP_DIST_L=70 BLOW_GRIP_DIST_R=45 BLOW_GRIP_HAND_SCALE=0.5 V64_R=0.88 V64_LEN=0.30 V110_SLV_SIDE=-0.08 V110_SLV_UP=-0.07 volta # migra-v51: maos sobem pra junto da boca (HyperDeep) e as linhas de dedo somem do peito na media/funda; BLOW_GRIP_DIST_L=100 BLOW_GRIP_DIST_R=70 volta
 		var follow := float(OS.get_environment("BLOW_GRIP_FOLLOW")) if OS.get_environment("BLOW_GRIP_FOLLOW") != "" else 0.15
@@ -258,7 +258,7 @@ func _seat_blow_grip_hands() -> void:
 		# dedos grossos enrolam atras da haste, pontas espiando do outro
 		# lado; 1.1/1.3 vira luva, curl 1.5 volta o palito. Gate XZ=0.65
 		# (= fscale) reproduz a v41/ab45b13.
-		var fxz := float(OS.get_environment("BLOW_GRIP_FINGER_XZ")) if OS.get_environment("BLOW_GRIP_FINGER_XZ") != "" else 0.95 # migra-v48: XZ 1.1 engrossava as linhas do peito na media/funda, rejeitado na folha
+		var fxz := float(OS.get_environment("BLOW_GRIP_FINGER_XZ")) if OS.get_environment("BLOW_GRIP_FINGER_XZ") != "" else 1.15 # migra-v146 dedo grosso agrupado enrolando (XZ1,3 luva, adduct1,1/hand0,82 linhas voltam); BLOW_GRIP_FINGER_XZ=0.95 volta # migra-v48: XZ 1.1 engrossava as linhas do peito na media/funda, rejeitado na folha
 		if fscale != 1.0 or fxz != 1.0:
 			for finger2 in ["f_index", "f_middle", "f_ring", "f_pinky", "thumb"]:
 				var fidx := _skeleton.find_bone("DEF-%s.01.%s" % [finger2, side])
